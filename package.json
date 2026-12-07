@@ -17,8 +17,8 @@
     },
     "dependencies": {
         "copy-to-clipboard": "^3.3.3",
-        "framer-motion": "11.18.2",
         "ipaddr.js": "^2.2.0",
+        "motion": "^15.0.1",
         "next": "16.5.1",
         "next-seo": "^6.5.0",
         "next-sitemap": "^4.2.3",

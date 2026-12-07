@@ -11,7 +11,7 @@ import { CheckIcon, CopyIcon, ExternalLinkIcon, XIcon } from "@/components/ui/Ic
 import { ExternalLink } from "@/components/ui/Links";
 
 import copy from "copy-to-clipboard";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { twMerge } from "tailwind-merge";
 
 interface ContactCardProps {

@@ -6,7 +6,7 @@ import type { NavigationDirection } from "@/commons/animations";
 import { PAGE_TRANSITION, PAGE_TRANSITION_VARIANTS } from "@/commons/animations";
 import { NAV_PATHS } from "@/commons/config";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 
 interface PageTransitionProps {
     readonly children: ReactNode;

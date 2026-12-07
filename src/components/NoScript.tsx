@@ -10,7 +10,7 @@ export default function NoScript() {
     );
 }
 
-// overrides framer-motion's default styles
+// overrides motion's default styles
 // ie. opacity and transform animations get reset when JS is disabled
 const noScriptStyles = `
 *[style*='opacity:0']{opacity:1!important;}\

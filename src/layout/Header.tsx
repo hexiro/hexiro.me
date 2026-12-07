@@ -12,7 +12,7 @@ import { Link } from "@/components/ui/Links";
 import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
 import useSelectedRouteIndex from "@/hooks/useSelectedRouteIndex";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { useDraggable } from "react-use-draggable-scroll";
 
 const Header = () => {
