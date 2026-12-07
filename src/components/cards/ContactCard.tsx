@@ -28,12 +28,11 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
     const isInteractive = Boolean(link ?? canCopy);
     const isBoth = Boolean(link && canCopy);
 
-    const copyToClipboard = () => {
+    const copyToClipboard = async () => {
         if (copiedTimeout) clearTimeout(copiedTimeout);
 
         try {
-            copy(value);
-            setCopiedSuccess(true);
+            setCopiedSuccess(await copy(value));
         } catch {
             setCopiedSuccess(false);
         } finally {
@@ -67,7 +66,7 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
                         canCopy={canCopy}
                         aria-label={link ? `open ${name}'s website` : `copy ${name} to clipboard`}
                         className="truncate text-left font-mono font-bold text-text normal-case"
-                        onClick={copyToClipboard}
+                        onClick={() => void copyToClipboard()}
                     >
                         {value}
                     </WithExternalLinkOrButtonOverlay>
@@ -82,7 +81,7 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
                             "z-10 font-mono font-bold text-text outline-hidden transition-transform hover:-translate-y-[2px]",
                             isBoth && "rounded-xs ring-text/50 transition-all focus-visible:ring-2"
                         )}
-                        onClick={copyToClipboard}
+                        onClick={() => void copyToClipboard()}
                     >
                         <AnimatePresence initial={false} mode="wait">
                             <motion.span

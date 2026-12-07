@@ -16,15 +16,15 @@
     },
     "dependencies": {
         "cn": "^0.5.2",
-        "copy-to-clipboard": "^3.3.3",
-        "ipaddr.js": "^2.2.0",
+        "copy-to-clipboard": "^4.0.2",
+        "ipaddr.js": "^2.5.0",
         "motion": "^15.0.1",
         "next": "16.5.1",
         "next-seo": "^6.5.0",
         "react": "19.3.1",
         "react-dom": "19.3.1",
         "react-use-draggable-scroll": "^0.4.7",
-        "use-lanyard": "^1.5.2"
+        "use-lanyard": "1.5.2"
     },
     "devDependencies": {
         "@tailwindcss/postcss": "^4.3.5",
@@ -34,7 +34,7 @@
         "oxfmt": "0.82.0",
         "oxlint": "1.97.0",
         "oxlint-tsgolint": "^7.0.2009",
-        "postcss": "^8.4.41",
+        "postcss": "^8.5.34",
         "tailwindcss": "^4.3.5",
         "typescript": "~6.0.3"
     }
