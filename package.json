@@ -1,6 +1,7 @@
 {
   "name": "hexiro-portfolio",
   "private": true,
+  "packageManager": "pnpm@12.12.1",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -9,7 +10,7 @@
     "lint": "next lint",
     "lint:fix": "next lint --fix",
     "test": "next build && next start",
-    "typecheck": "yarn tsc",
+    "typecheck": "tsc --noEmit",
     "style": "prettier -w \"src/**/*.{ts,tsx}\"",
     "analyze": "cross-env ANALYZE=true next build"
   },
