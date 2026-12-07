@@ -1,8 +1,6 @@
 import type {
     ButtonHTMLAttributes,
     ComponentProps,
-    DetailedHTMLProps,
-    HTMLAttributes,
     MouseEventHandler,
     PropsWithChildren,
 } from "react";

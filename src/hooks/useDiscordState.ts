@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { DISCORD_SNOWFLAKE, INITIAL_DISCORD_STATE } from "@/commons/config";
 
@@ -11,7 +11,7 @@ import type { Data as LanyardData } from "use-lanyard";
 import { useLanyardWS } from "use-lanyard";
 
 export default function useDiscordState(): DiscordPresenceState {
-    const [discordState, setDiscordState] = useState(parsePresence(INITIAL_DISCORD_STATE));
+    const [cachedState, setCachedState] = useState(() => parsePresence(INITIAL_DISCORD_STATE));
 
     // @ts-expect-error override initialData type
     const presence = useLanyardWS(DISCORD_SNOWFLAKE, { initialData: null }) as
@@ -34,19 +34,18 @@ export default function useDiscordState(): DiscordPresenceState {
             return;
         }
 
-        setDiscordState(parsedPresence);
+        setCachedState(parsedPresence);
     }, []);
 
+    const livePresence = useMemo(
+        () => (presence === null ? null : parsePresence(presence ?? INITIAL_DISCORD_STATE)),
+        [presence]
+    );
+
     useEffect(() => {
-        let parsedPresence: DiscordPresenceState;
-
         if (presence === null) return;
-        if (presence === undefined) parsedPresence = parsePresence(INITIAL_DISCORD_STATE);
-        else parsedPresence = parsePresence(presence);
-
-        setDiscordState(parsedPresence);
         window.sessionStorage.setItem("discord-state", JSON.stringify(presence));
     }, [presence]);
 
-    return discordState;
+    return livePresence ?? cachedState;
 }

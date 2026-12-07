@@ -3,7 +3,7 @@ import type { PropsWithChildren } from "react";
 
 import { HorizontalDivider } from "@/components/layout/Divider";
 import { Card, SecondaryCard } from "@/components/ui/Cards";
-import { H2, H3, H4 } from "@/components/ui/Headings";
+import { H2, H3 } from "@/components/ui/Headings";
 
 import useDiscordState from "@/hooks/useDiscordState";
 

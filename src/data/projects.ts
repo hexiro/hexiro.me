@@ -65,7 +65,7 @@ function parseDescription(description: string): IExtractedSection[] {
         let url: URL;
         try {
             url = new URL(match[0]);
-        } catch (e: unknown) {
+        } catch {
             // not valid url -- bad
             return false;
         }
@@ -73,7 +73,7 @@ function parseDescription(description: string): IExtractedSection[] {
         let ip: ReturnType<typeof ipaddr.process>;
         try {
             ip = ipaddr.process(url.hostname);
-        } catch (e: unknown) {
+        } catch {
             // not ip -- good
             return true;
         }

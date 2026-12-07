@@ -1,4 +1,4 @@
-import type { MouseEventHandler, PropsWithChildren, ReactNode } from "react";
+import type { MouseEventHandler, ReactNode } from "react";
 import { useState } from "react";
 
 import { ICON_SWITCH, ICON_SWITCH_TRANSITION } from "@/commons/animations";
@@ -6,7 +6,7 @@ import type { ISocial } from "@/commons/config";
 
 import { ButtonOverlay, ExternalLinkOverlay } from "@/components/layout/Overlay";
 import { Card } from "@/components/ui/Cards";
-import { H3, H4 } from "@/components/ui/Headings";
+import { H3 } from "@/components/ui/Headings";
 import { CheckIcon, CopyIcon, ExternalLinkIcon, XIcon } from "@/components/ui/Icons";
 import { ExternalLink } from "@/components/ui/Links";
 
@@ -34,7 +34,7 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
         try {
             copy(value);
             setCopiedSuccess(true);
-        } catch (err) {
+        } catch {
             setCopiedSuccess(false);
         } finally {
             const clear = () => {

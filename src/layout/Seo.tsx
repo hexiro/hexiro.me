@@ -24,7 +24,7 @@ export function Seo({ name, description }: SeoProps) {
 
 const fullConfig = resolveConfig(tailwindConfig);
 // @ts-expect-error - tailwind config is unaware of the exact color name
-const themeColor = fullConfig.theme?.colors.background.secondary as string;
+const themeColor = fullConfig.theme.colors.background.secondary as string;
 
 export function GlobalSeo() {
     return (

@@ -59,7 +59,6 @@ export const DISCORD = "nathlod";
 export const EMAIL = "contact@hexiro.me";
 export const DISCORD_SNOWFLAKE = "291632819006865408";
 export const LINKED_IN = "nathan-lodge";
-export const WAKATIME = "hexiro";
 
 export const EMAIL_LINK = `mailto:${EMAIL}` as const;
 export const GITHUB_LINK = `https://github.com/${GITHUB}` as const;

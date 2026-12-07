@@ -1,7 +1,6 @@
 import { VerticalDivider } from "@/components/layout/Divider";
 import { ExternalLinkOverlay } from "@/components/layout/Overlay";
 import { Card } from "@/components/ui/Cards";
-import { H4 } from "@/components/ui/Headings";
 import { ExternalLinkIcon, PackageIcon, StarsIcon } from "@/components/ui/Icons";
 import { ExternalLink } from "@/components/ui/Links";
 import { Topic } from "@/components/ui/Topics";
@@ -46,7 +45,7 @@ export function ProjectCard({ project, className, showLastUpdated }: ProjectCard
                                     isHoverable
                                     isFocusable
                                     href={packageUrl}
-                                    aria-label={`open ${project} package website`}
+                                    aria-label={`open ${name} package website`}
                                 >
                                     <PackageIcon />
                                 </ExternalLink>
