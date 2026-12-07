@@ -1,4 +1,4 @@
-import type { MutableRefObject } from "react";
+import type { RefObject } from "react";
 import { memo } from "react";
 import { useRef } from "react";
 
@@ -16,7 +16,7 @@ import { motion } from "framer-motion";
 import { useDraggable } from "react-use-draggable-scroll";
 
 const Header = () => {
-    const ref = useRef<HTMLElement>() as MutableRefObject<HTMLElement>;
+    const ref = useRef<HTMLElement>(null) as RefObject<HTMLElement>;
     const {
         events: { onMouseDown },
     } = useDraggable(ref);

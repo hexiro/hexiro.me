@@ -4,7 +4,7 @@
  * feather:         https://feathericons.com
  * simple icons:    https://simpleicons.org
  */
-import type { PropsWithChildren } from "react";
+import type { JSX, PropsWithChildren } from "react";
 
 import { twMerge } from "tailwind-merge";
 

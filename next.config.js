@@ -4,7 +4,6 @@ const withBundleAnalyzer = require("@next/bundle-analyzer")({
 
 /** @type {import('next').NextConfig} */
 module.exports = withBundleAnalyzer({
-    swcMinify: true,
     reactStrictMode: true,
     poweredByHeader: false,
     i18n: {
@@ -42,9 +41,5 @@ module.exports = withBundleAnalyzer({
                 port: "",
             },
         ],
-    },
-    eslint: {
-        ignoreDuringBuilds: true,
-        dirs: ["src"],
     },
 });
