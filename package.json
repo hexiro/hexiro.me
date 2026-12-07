@@ -9,7 +9,7 @@
         "lint": "oxlint",
         "lint:fix": "oxlint --fix",
         "test": "next build && next start",
-        "typecheck": "tsc --noEmit",
+        "typecheck": "next typegen && tsc --noEmit",
         "analyze": "next analyze",
         "format": "oxfmt",
         "format:check": "oxfmt --check"
