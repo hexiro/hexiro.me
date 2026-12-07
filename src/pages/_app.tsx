@@ -15,7 +15,7 @@ const sansFont = GolosText({
     display: "swap",
     preload: true,
     subsets: ["latin"],
-    variable: "--font-sans",
+    variable: "--font-golos-text",
 });
 
 const monospaceFont = NotoSansMono({
@@ -24,7 +24,7 @@ const monospaceFont = NotoSansMono({
     display: "swap",
     preload: true,
     subsets: ["latin"],
-    variable: "--font-mono",
+    variable: "--font-noto-sans-mono",
 });
 
 export default function App({ Component, pageProps }: AppProps) {

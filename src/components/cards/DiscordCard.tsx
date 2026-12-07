@@ -39,14 +39,14 @@ export function DiscordCard({ className }: { readonly className?: string }) {
                     </div>
                     <div className="mt-1 flex flex-col overflow-hidden leading-extra-tight">
                         <H3 className="text-green">{state.user.displayName}</H3>
-                        <span className="font-bold uppercase text-subtitle">
+                        <span className="font-bold text-subtitle uppercase">
                             @{state.user.username}
                         </span>
                     </div>
                 </div>
                 <HorizontalDivider className="block border-[1px] sm:hidden" />
-                <SecondaryCard className="flex flex-row gap-x-4 border-transparent bg-transparent p-0 shadow-none sm:w-[500px] sm:gap-x-6 sm:border-solid sm:border-white/10 sm:bg-white/5 sm:p-5 sm:shadow-sm">
-                    <div className="relative hidden h-16 w-16 shrink-0 self-center sm:h-[100px] sm:w-[100px] xs:block">
+                <SecondaryCard className="flex flex-row gap-x-4 border-transparent bg-transparent p-0 shadow-none sm:w-[500px] sm:gap-x-6 sm:border-solid sm:border-white/10 sm:bg-white/5 sm:p-5 sm:shadow-xs">
+                    <div className="relative hidden h-16 w-16 shrink-0 self-center xs:block sm:h-[100px] sm:w-[100px]">
                         {state.ide ? (
                             <Image
                                 priority
@@ -64,7 +64,7 @@ export function DiscordCard({ className }: { readonly className?: string }) {
                         )}
                     </div>
                     <div className="my-1 w-full overflow-hidden">
-                        <span className="mb-2 truncate font-sans text-[18px] font-extrabold uppercase leading-none text-off-white sm:leading-normal lg:text-base">
+                        <span className="mb-2 truncate font-sans text-[18px] leading-none font-extrabold text-off-white uppercase sm:leading-normal lg:text-base">
                             {state.ide ? state.ide.name : "No IDE active"}
                         </span>
                         {state.ide ? (
@@ -105,7 +105,7 @@ function StatusIndicator({
     return (
         <div
             className={twMerge(
-                "absolute bottom-[-1px] right-[-3px] h-[22px] w-[22px] rounded-full border-[5px] border-background-secondary bg-[#B6B6B6] md:h-6 md:w-6",
+                "absolute right-[-3px] bottom-[-1px] h-[22px] w-[22px] rounded-full border-[5px] border-background-secondary bg-[#B6B6B6] md:h-6 md:w-6",
                 className
             )}
         >

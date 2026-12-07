@@ -24,7 +24,7 @@ export function Card<T extends ElementType = "div">({
         <Component
             {...props}
             className={twMerge(
-                "group relative inline-block rounded-md border-2 border-white/10 bg-background-secondary px-8 py-6 shadow-lg outline-none",
+                "group relative inline-block rounded-md border-2 border-white/10 bg-background-secondary px-8 py-6 shadow-lg outline-hidden",
                 isHoverable && "transition-all duration-[225ms] ease-in-out",
                 (isHoverable === true || isHoverable === "translate-y") &&
                     "hover:-translate-y-[5px]",
@@ -51,7 +51,7 @@ export function SecondaryCard<T extends ElementType = "div">({
     return (
         <Component
             className={twMerge(
-                "relative inline-block rounded-[4px] border-2 border-white/10 bg-white/5 p-5 shadow-sm",
+                "relative inline-block rounded-[4px] border-2 border-white/10 bg-white/5 p-5 shadow-xs",
                 className
             )}
         >

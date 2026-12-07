@@ -1,8 +1,6 @@
 import { ROUTES, TWITTER } from "@/commons/config";
 
-import tailwindConfig from "../../tailwind.config";
 import { NextSeo, DefaultSeo } from "next-seo";
-import resolveConfig from "tailwindcss/resolveConfig";
 
 interface SeoProps {
     readonly name: string;
@@ -22,9 +20,7 @@ export function Seo({ name, description }: SeoProps) {
     );
 }
 
-const fullConfig = resolveConfig(tailwindConfig);
-// @ts-expect-error - tailwind config is unaware of the exact color name
-const themeColor = fullConfig.theme.colors.background.secondary as string;
+const themeColor = "#2e2a23";
 
 export function GlobalSeo() {
     return (

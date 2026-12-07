@@ -11,7 +11,8 @@
     "sortPackageJson": false,
     "sortTailwindcss": {
         "functions": ["twMerge"],
-        "attributes": ["childrenClassName"]
+        "attributes": ["childrenClassName"],
+        "stylesheet": "./src/styles/globals.css"
     },
     "ignorePatterns": [],
     "sortImports": {

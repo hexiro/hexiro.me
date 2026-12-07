@@ -19,7 +19,7 @@ export default function ButtonCard({
             isHoverable="translate-y"
             as="button"
             className={twMerge(
-                "bg-background-gray-accent py-2 font-mono text-sm font-bold uppercase text-text",
+                "bg-background-gray-accent py-2 font-mono text-sm font-bold text-text uppercase",
                 className
             )}
             {...props}

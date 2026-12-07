@@ -86,7 +86,7 @@ function AboutSection({
         >
             <div className="space-y-2 xl:basis-2/3">
                 <H3 className="text-subtitle">{heading}</H3>
-                <p className="w-full text-pretty break-normal text-[18px] font-bold leading-relaxed 2xl:text-base">
+                <p className="w-full text-[18px] leading-relaxed font-bold text-pretty break-normal 2xl:text-base">
                     {text}
                 </p>
             </div>
@@ -102,7 +102,7 @@ function AboutImage({ src, alt, className, ...props }: ComponentProps<typeof Ima
             src={src}
             alt={alt}
             className={twMerge(
-                "shrink-1 w-full grow basis-0 rounded-md border-2 border-solid border-white/10 drop-shadow-md",
+                "w-full shrink-1 grow basis-0 rounded-md border-2 border-solid border-white/10 drop-shadow-md",
                 className
             )}
             {...props}

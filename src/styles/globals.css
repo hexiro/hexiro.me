@@ -1,11 +1,108 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@custom-variant tall (@media (min-height: 768px));
+
+@theme {
+    --color-*: initial;
+    --color-black: #000;
+    --color-white: #fff;
+    --color-transparent: transparent;
+    --color-current: currentColor;
+    --color-green: hsla(148, 100%, 65%, 1);
+    --color-off-white: hsla(0, 0%, 91%, 1);
+    --color-text: hsla(119, 5%, 70%, 1);
+    --color-subtitle: hsla(100, 10%, 80%, 1);
+    --color-background: hsla(37, 18%, 10%, 1);
+    --color-background-secondary: #2e2a23;
+    --color-background-accent: hsla(54, 7%, 29%, 1);
+    --color-background-light-accent: hsla(40, 17%, 20%, 1);
+    --color-background-gray-accent: hsla(35, 4%, 15%, 1);
+
+    --text-*: initial;
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1.25rem;
+    --text-lg: 1.5rem;
+    --text-xl: 2rem;
+    --text-2xl: 2.5rem;
+    --text-3xl: 3rem;
+    --text-4xl: 3.5rem;
+    --text-5xl: 4rem;
+    --text-6xl: 4.5rem;
+    --text-7xl: 5rem;
+    --text-8xl: 5.5rem;
+    --text-9xl: 6rem;
+
+    --leading-extra-tight: 1.1;
+
+    --breakpoint-xxs: 320px;
+    --breakpoint-xs: 480px;
+
+    --animate-ellipsis: ellipsis 2s linear infinite;
+    --animate-full-ellipsis: full-ellipsis 3s linear infinite;
+
+    @keyframes ellipsis {
+        0% {
+            content: "";
+        }
+        50% {
+            content: ".";
+        }
+        100% {
+            content: "..";
+        }
+    }
+
+    @keyframes full-ellipsis {
+        25% {
+            content: ".";
+        }
+        50% {
+            content: "..";
+        }
+        75% {
+            content: "...";
+        }
+    }
+}
+
+@theme inline {
+    --font-sans:
+        var(--font-golos-text), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+        "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono:
+        var(--font-noto-sans-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+}
+
+@utility duration-fast {
+    --tw-duration: 200ms;
+    transition-duration: 200ms;
+}
+
+@utility duration-normal {
+    --tw-duration: 300ms;
+    transition-duration: 300ms;
+}
+
+@utility duration-slow {
+    --tw-duration: 450ms;
+    transition-duration: 450ms;
+}
+
+@utility animation-delay-* {
+    animation-delay: calc(--value(integer) * 1ms);
+    animation-delay: --value([*]);
+}
 
 @layer base {
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+
     ::-webkit-scrollbar {
-        @apply w-[6px];
-        @apply h-[6px];
+        @apply h-[6px] w-[6px];
     }
 
     ::-webkit-scrollbar-track {
@@ -13,20 +110,15 @@
     }
 
     ::-webkit-scrollbar-thumb {
-        @apply bg-background-accent;
-        @apply rounded-sm;
-        @apply transition-colors;
-        @apply hover:bg-text/50;
+        @apply rounded-xs bg-background-accent transition-colors hover:bg-text/50;
     }
 
     html {
-        @apply scroll-smooth;
-        @apply overscroll-none;
+        @apply overscroll-none scroll-smooth;
     }
 
     body {
-        @apply font-sans;
-        @apply bg-background;
+        @apply bg-background font-sans;
     }
 
     svg {
@@ -47,8 +139,7 @@
     li,
     a,
     p {
-        @apply font-extrabold;
-        @apply font-mono;
+        @apply font-mono font-extrabold;
     }
 
     p {

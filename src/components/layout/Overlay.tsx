@@ -10,7 +10,7 @@ import { ExternalLink, Link } from "@/components/ui/Links";
 import { twMerge } from "tailwind-merge";
 
 const COMMON_CLASS_NAMES =
-    "static before:cursor-inherit before:block before:absolute before:top-0 before:left-0 before:z-[5] before:w-full before:h-full focus-visible:outline-none";
+    "static before:cursor-inherit before:block before:absolute before:top-0 before:left-0 before:z-[5] before:w-full before:h-full focus-visible:outline-hidden";
 
 interface LinkOverlayProps extends ComponentProps<typeof Link> {
     readonly "aria-label": string;
@@ -64,9 +64,9 @@ export function ButtonOverlay({ className, children, onClick, ...props }: Button
         <button
             type="button"
             {...props}
-            // z-10 outline-none  truncate font-mono font-bold normal-case text-text
-            // static before:cursor-inherit before:block before:absolute before:top-0 before:left-0 before:z-[5] before:w-full before:h-full focus-visible:outline-none
-            // static before:cursor-inherit before:block before:absolute before:top-0 before:left-0 before:z-[5] before:w-full before:h-full focus-visible:outline-none";
+            // z-10 outline-hidden  truncate font-mono font-bold normal-case text-text
+            // static before:cursor-inherit before:block before:absolute before:top-0 before:left-0 before:z-[5] before:w-full before:h-full focus-visible:outline-hidden
+            // static before:cursor-inherit before:block before:absolute before:top-0 before:left-0 before:z-[5] before:w-full before:h-full focus-visible:outline-hidden";
             className={twMerge(className, COMMON_CLASS_NAMES)}
             onClick={onClick}
         >

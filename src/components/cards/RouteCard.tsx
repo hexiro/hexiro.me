@@ -16,7 +16,7 @@ export function RouteCard({ name, path, description, icon: Icon, className }: Ro
                 <Icon className="h-8 w-8 transition-transform group-hover:rotate-6" />
                 <LinkOverlay
                     href={path}
-                    className="font-sans text-[28px] font-extrabold leading-none text-off-white"
+                    className="font-sans text-[28px] leading-none font-extrabold text-off-white"
                     aria-label="open local route"
                 >
                     {name}

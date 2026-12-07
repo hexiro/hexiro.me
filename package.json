@@ -25,21 +25,21 @@
         "react": "19.3.1",
         "react-dom": "19.3.1",
         "react-use-draggable-scroll": "^0.4.7",
-        "tailwind-merge": "^2.5.2",
+        "tailwind-merge": "^3.7.3",
         "use-lanyard": "^1.5.2"
     },
     "devDependencies": {
         "@next/bundle-analyzer": "16.5.1",
+        "@tailwindcss/postcss": "^4.3.5",
         "@types/node": "^24.19.4",
         "@types/react": "^19.3.3",
         "@types/react-dom": "^19.3.0",
-        "autoprefixer": "^10.4.20",
         "cross-env": "^7.0.3",
         "oxfmt": "0.82.0",
         "oxlint": "1.97.0",
         "oxlint-tsgolint": "^7.0.2009",
         "postcss": "^8.4.41",
-        "tailwindcss": "^3.4.10",
+        "tailwindcss": "^4.3.5",
         "typescript": "~6.0.3"
     }
 }

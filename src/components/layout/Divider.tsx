@@ -21,11 +21,11 @@ interface HorizontalDividerWithTextProps extends ClassNameProps {
 export function HorizontalDividerWithText({ text, className }: HorizontalDividerWithTextProps) {
     return (
         <div className={twMerge("flex items-center", className)}>
-            <HorizontalDivider className="flex-grow" />
-            <span className="px-4 font-mono text-lg font-extrabold uppercase text-[#A9A898]">
+            <HorizontalDivider className="grow" />
+            <span className="px-4 font-mono text-lg font-extrabold text-[#A9A898] uppercase">
                 {text}
             </span>
-            <HorizontalDivider className="flex-grow" />
+            <HorizontalDivider className="grow" />
         </div>
     );
 }

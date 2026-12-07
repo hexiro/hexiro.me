@@ -26,7 +26,7 @@ const Header = () => {
             ref={ref}
             layout
             layoutRoot
-            className="fixed top-0 z-40 flex h-28 w-screen flex-row gap-y-[4.5rem] overflow-x-auto border-b-2 border-solid border-white/10 bg-background-secondary lg:h-screen lg:w-52 lg:flex-col lg:items-start lg:overflow-hidden lg:overflow-y-auto lg:border-0 lg:border-b-0 lg:border-r-2 lg:border-white/5"
+            className="fixed top-0 z-40 flex h-28 w-screen flex-row gap-y-[4.5rem] overflow-x-auto border-b-2 border-solid border-white/10 bg-background-secondary lg:h-screen lg:w-52 lg:flex-col lg:items-start lg:overflow-hidden lg:overflow-y-auto lg:border-0 lg:border-r-2 lg:border-b-0 lg:border-white/5"
             onMouseDown={(e) => {
                 // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
                 if (!ref.current) return;
@@ -36,11 +36,11 @@ const Header = () => {
                 onMouseDown(e);
             }}
         >
-            <div className="flex items-center justify-start px-8 py-6 lg:w-full lg:items-start lg:justify-start lg:px-6 lg:pb-0 lg:pt-6">
+            <div className="flex items-center justify-start px-8 py-6 lg:w-full lg:items-start lg:justify-start lg:px-6 lg:pt-6 lg:pb-0">
                 <Link
                     href="/"
                     aria-label="go to home page"
-                    className="group focus-visible:outline-none"
+                    className="group focus-visible:outline-hidden"
                 >
                     <H1 className="text-xl drop-shadow-md transition-transform duration-fast ease-in-out group-hover:scale-110 group-focus-visible:scale-110 group-active:scale-95 sm:text-2xl lg:text-2xl">
                         NL
@@ -81,10 +81,10 @@ function NavRoute({ route, isSelected }: NavRouteProps) {
             <Link
                 href={path}
                 aria-label={`open ${name} page`}
-                className="group relative flex items-center gap-x-2 py-1 uppercase text-off-white focus-visible:outline-none lg:w-full"
+                className="group relative flex items-center gap-x-2 py-1 text-off-white uppercase focus-visible:outline-hidden lg:w-full"
             >
                 <Icon className="size-[1.35rem] shrink-0 stroke-current" />
-                <span className="relative overflow-hidden font-sans text-[1.35rem] font-bold transition-transform duration-fast ease-in-out after:absolute after:bottom-0 after:left-0 after:h-[0.1em] after:w-full after:translate-x-[calc(-100%-1px)] after:bg-off-white after:transition-all after:duration-300 after:will-change-transform group-hover:translate-x-1 group-focus-visible:translate-x-1.5 group-focus-visible:after:translate-x-0 group-active:scale-95 lg:group-hover:translate-x-1.5">
+                <span className="relative overflow-hidden font-sans text-[1.35rem] font-bold transition-transform duration-fast ease-in-out group-hover:translate-x-1 group-focus-visible:translate-x-1.5 group-active:scale-95 after:absolute after:bottom-0 after:left-0 after:h-[0.1em] after:w-full after:translate-x-[calc(-100%-1px)] after:bg-off-white after:transition-all after:duration-300 after:will-change-transform group-focus-visible:after:translate-x-0 lg:group-hover:translate-x-1.5">
                     {name}
                 </span>
             </Link>
@@ -101,7 +101,7 @@ function NavRouteSelectedIndicator({ isSelected }: NavRouteSelectedIndicatorProp
 
     return (
         <motion.div
-            className="absolute bottom-0 z-20 h-2 w-full rounded-t-[3px] bg-green lg:right-0 lg:top-[-10%] lg:h-[120%] lg:w-2 lg:rounded-l-[3px] lg:rounded-tr-none"
+            className="absolute bottom-0 z-20 h-2 w-full rounded-t-[3px] bg-green lg:top-[-10%] lg:right-0 lg:h-[120%] lg:w-2 lg:rounded-l-[3px] lg:rounded-tr-none"
             layoutId="selected-route-indicator"
         />
     );
@@ -153,7 +153,7 @@ function HeaderFog() {
     return (
         <div
             ref={ref}
-            className="pointer-events-none fixed right-0 top-0 h-28 w-1/3 bg-gradient-to-r from-transparent to-background-secondary data-[is-scrollable=false]:hidden lg:hidden"
+            className="pointer-events-none fixed top-0 right-0 h-28 w-1/3 bg-linear-to-r from-transparent to-background-secondary data-[is-scrollable=false]:hidden lg:hidden"
         />
     );
 }

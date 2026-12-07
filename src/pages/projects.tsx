@@ -93,7 +93,7 @@ function ProjectsSection({ projects: initialProjects }: ProjectsSectionProps) {
     return (
         <>
             <div className="mb-6 flex flex-col items-end justify-center gap-3 sm:flex-row sm:items-center sm:justify-end">
-                <span className="font-mono font-extrabold uppercase leading-none text-text">
+                <span className="font-mono leading-none font-extrabold text-text uppercase">
                     Sort:{" "}
                 </span>
                 <ul className="flex flex-row gap-x-2">

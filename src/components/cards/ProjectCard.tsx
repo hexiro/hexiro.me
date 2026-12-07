@@ -74,7 +74,7 @@ export function ProjectCard({ project, className, showLastUpdated }: ProjectCard
                                 isFocusable
                                 href={value}
                                 aria-label="open external source"
-                                className="relative z-10 px-0.5 normal-case text-green"
+                                className="relative z-10 px-0.5 text-green normal-case"
                             >
                                 {value}
                             </ExternalLink>
@@ -93,7 +93,7 @@ export function ProjectCard({ project, className, showLastUpdated }: ProjectCard
                         ))}
                     </ul>
                     {showLastUpdated ? (
-                        <span className="font-mono text-xs font-semibold leading-none">
+                        <span className="font-mono text-xs leading-none font-semibold">
                             <span className="text-text">Last Updated:</span>{" "}
                             <span className="text-text/75">
                                 {new Date(updatedAt).toLocaleDateString()}

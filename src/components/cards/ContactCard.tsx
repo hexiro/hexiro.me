@@ -66,7 +66,7 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
                         href={link}
                         canCopy={canCopy}
                         aria-label={link ? `open ${name}'s website` : `copy ${name} to clipboard`}
-                        className="truncate text-left font-mono font-bold normal-case text-text"
+                        className="truncate text-left font-mono font-bold text-text normal-case"
                         onClick={copyToClipboard}
                     >
                         {value}
@@ -79,8 +79,8 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
                         type="button"
                         aria-label="Copy to clipboard"
                         className={twMerge(
-                            "z-10 font-mono font-bold text-text outline-none transition-transform hover:-translate-y-[2px]",
-                            isBoth && "rounded-sm ring-text/50 transition-all focus-visible:ring-2"
+                            "z-10 font-mono font-bold text-text outline-hidden transition-transform hover:-translate-y-[2px]",
+                            isBoth && "rounded-xs ring-text/50 transition-all focus-visible:ring-2"
                         )}
                         onClick={copyToClipboard}
                     >
@@ -100,7 +100,7 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
                                 transition={ICON_SWITCH_TRANSITION}
                                 className={twMerge(
                                     "transition-transform group-hover:-translate-y-[2px]"
-                                    // isBoth && "rounded-sm ring-text/50 transition-all focus-visible:ring-2"
+                                    // isBoth && "rounded-xs ring-text/50 transition-all focus-visible:ring-2"
                                 )}
                             >
                                 {copiedSuccess === null ? (

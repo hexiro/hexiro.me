@@ -18,7 +18,7 @@ export function PagePrevNavigation() {
         <PageEndNavigation
             href={prevRoute}
             icon={ArrowUpIcon}
-            className="mb-8 mt-2"
+            className="mt-2 mb-8"
             iconClassName="group-hover:-translate-y-[5px] group-focus-visible:-translate-y-[5px]"
         >
             Prev
@@ -34,7 +34,7 @@ export function PageNextNavigation() {
         <PageEndNavigation
             href={nextRoute}
             icon={ArrowDownIcon}
-            className="mb-2 mt-8"
+            className="mt-8 mb-2"
             iconClassName="group-hover:translate-y-[5px] group-focus-visible:translate-y-[5px]"
         >
             Next
@@ -72,7 +72,7 @@ function PageEndNavigation({
             href={href}
             aria-disabled={disabled}
             className={twMerge(
-                "justify-left group flex items-center text-base text-text focus-visible:outline-none aria-disabled:cursor-not-allowed aria-disabled:line-through aria-disabled:opacity-50",
+                "justify-left group flex items-center text-base text-text focus-visible:outline-hidden aria-disabled:cursor-not-allowed aria-disabled:line-through aria-disabled:opacity-50",
                 className
             )}
             onClick={onClick}

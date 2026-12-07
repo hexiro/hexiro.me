@@ -12,7 +12,7 @@ export default function Page({ fonts, children }: PageProps) {
     return (
         <div
             className={twMerge(
-                "min-w-screen relative flex h-full min-h-screen w-full flex-col overflow-y-auto overflow-x-hidden bg-background md:flex-row",
+                "relative flex h-full min-h-screen w-full min-w-screen flex-col overflow-x-hidden overflow-y-auto bg-background md:flex-row",
                 ...fonts.map((font) => font.variable)
             )}
         >

@@ -37,8 +37,8 @@ export function ExternalLink({
     return (
         <a
             className={twMerge(
-                "z-10 outline-none",
-                isFocusable && "rounded-sm ring-text/50 transition-all focus-visible:ring-2",
+                "z-10 outline-hidden",
+                isFocusable && "rounded-xs ring-text/50 transition-all focus-visible:ring-2",
                 isHoverable && "transition-all hover:-translate-y-[2px]",
                 className
             )}
