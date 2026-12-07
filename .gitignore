@@ -12,3 +12,4 @@ pnpm-debug.log*
 .env.local
 .graphqlrc.yaml
 tsconfig.tsbuildinfo
+next-env.d.ts
