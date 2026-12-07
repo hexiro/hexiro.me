@@ -12,7 +12,7 @@ import { fetchProjects } from "@/data/projects";
 
 import { Seo } from "@/layout/Seo";
 
-import { twMerge } from "tailwind-merge";
+import { cn } from "cn";
 
 interface ProjectsPageProps {
     readonly projects: IProject[];
@@ -113,7 +113,7 @@ function ProjectsSection({ projects: initialProjects }: ProjectsSectionProps) {
                 </ul>
             </div>
             <ul
-                className={twMerge(
+                className={cn(
                     "mb-7 grid auto-cols-fr gap-6 md:grid-cols-2",
                     showAll && "xl:grid-cols-3"
                 )}

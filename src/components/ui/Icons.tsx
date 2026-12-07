@@ -6,7 +6,7 @@
  */
 import type { JSX, PropsWithChildren } from "react";
 
-import { twMerge } from "tailwind-merge";
+import { cn } from "cn";
 
 export type IconType = (props?: IconProps) => JSX.Element;
 export type IconProps = { readonly className?: string };
@@ -15,7 +15,7 @@ const Icon = ({ children, className }: PropsWithChildren<IconProps>) => (
     <svg
         role="img"
         viewBox="0 0 24 24"
-        className={twMerge("h-6 w-6 fill-none stroke-current stroke-2 text-green", className)}
+        className={cn("h-6 w-6 fill-none stroke-current stroke-2 text-green", className)}
     >
         {children}
     </svg>
@@ -25,7 +25,7 @@ const SimpleIcon = ({ children, className }: PropsWithChildren<IconProps>) => (
     <svg
         role="img"
         viewBox="0 0 24 24"
-        className={twMerge("h-6 w-6 fill-current stroke-none text-green", className)}
+        className={cn("h-6 w-6 fill-current stroke-none text-green", className)}
     >
         {children}
     </svg>

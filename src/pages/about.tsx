@@ -12,7 +12,7 @@ import bedSelfieSrc from "@/images/bed_selfie.jpg";
 import codeSelfieSrc from "@/images/code_selfie.jpg";
 import { Seo } from "@/layout/Seo";
 
-import { twMerge } from "tailwind-merge";
+import { cn } from "cn";
 
 const NAME = "About";
 const DESCRIPTION = "My life beyond the IDE.";
@@ -79,7 +79,7 @@ function AboutSection({
     const Component = isSingle ? "div" : "ul";
     return (
         <div
-            className={twMerge(
+            className={cn(
                 "flex flex-col items-center gap-x-[min(5%,96px)] gap-y-6 xl:flex-row xl:gap-x-[min(10%,192px)] xl:even:flex-row-reverse",
                 className
             )}
@@ -101,7 +101,7 @@ function AboutImage({ src, alt, className, ...props }: ComponentProps<typeof Ima
             priority
             src={src}
             alt={alt}
-            className={twMerge(
+            className={cn(
                 "w-full shrink-1 grow basis-0 rounded-md border-2 border-solid border-white/10 drop-shadow-md",
                 className
             )}

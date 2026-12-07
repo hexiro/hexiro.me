@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes } from "react";
 
 import LanguageIcon from "@/components/ui/LanguageIcon";
 
-import { twMerge } from "tailwind-merge";
+import { cn } from "cn";
 
 interface TopicProps {
     readonly name: string;
@@ -14,7 +14,7 @@ const COMMON_CLASS_NAMES =
 
 export function Topic({ name, isLanguage }: TopicProps) {
     return (
-        <li className={twMerge(COMMON_CLASS_NAMES, isLanguage && "gap-x-1")}>
+        <li className={cn(COMMON_CLASS_NAMES, isLanguage && "gap-x-1")}>
             {isLanguage ? <LanguageIcon name={name} className="h-3.5 w-3.5" /> : null}
             {name}
         </li>
@@ -36,7 +36,7 @@ export function TopicButton({
         <li className="contents">
             <button
                 type="button"
-                className={twMerge(
+                className={cn(
                     COMMON_CLASS_NAMES,
                     "uppercase ring-white/20 outline-hidden transition-all duration-100 ease-in-out will-change-transform focus-visible:ring-2 active:scale-95",
                     isSelected && "border-black/40 bg-green text-black/75 ring-green/40",

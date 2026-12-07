@@ -10,9 +10,9 @@ import { H3 } from "@/components/ui/Headings";
 import { CheckIcon, CopyIcon, ExternalLinkIcon, XIcon } from "@/components/ui/Icons";
 import { ExternalLink } from "@/components/ui/Links";
 
+import { cn } from "cn";
 import copy from "copy-to-clipboard";
 import { AnimatePresence, motion } from "motion/react";
-import { twMerge } from "tailwind-merge";
 
 interface ContactCardProps {
     readonly social: ISocial;
@@ -52,7 +52,7 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
             as="li"
             isHoverable={isInteractive}
             isFocusable={isInteractive}
-            className={twMerge(
+            className={cn(
                 "flex w-full items-center justify-between gap-2 px-6 md:px-8",
                 isSingle && "w-full xs:min-w-[375px]",
                 className
@@ -78,7 +78,7 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
                     <button
                         type="button"
                         aria-label="Copy to clipboard"
-                        className={twMerge(
+                        className={cn(
                             "z-10 font-mono font-bold text-text outline-hidden transition-transform hover:-translate-y-[2px]",
                             isBoth && "rounded-xs ring-text/50 transition-all focus-visible:ring-2"
                         )}
@@ -98,7 +98,7 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
                                 exit="exit"
                                 variants={ICON_SWITCH}
                                 transition={ICON_SWITCH_TRANSITION}
-                                className={twMerge(
+                                className={cn(
                                     "transition-transform group-hover:-translate-y-[2px]"
                                     // isBoth && "rounded-xs ring-text/50 transition-all focus-visible:ring-2"
                                 )}

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { twMerge } from "tailwind-merge";
+import { cn } from "cn";
 
 type HeadingTypes = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
@@ -18,7 +18,7 @@ type GeneralHeadingProps = Omit<HeadingProps, "as">;
 function Heading({ as: Heading, green, mono, black, className, children }: HeadingProps) {
     return (
         <Heading
-            className={twMerge(
+            className={cn(
                 "font-sans font-extrabold text-off-white",
                 green && "text-green",
                 mono && "font-mono",
@@ -37,7 +37,7 @@ export function H1({ className, ...rest }: GeneralHeadingProps) {
     return (
         <Heading
             as="h1"
-            className={twMerge("text-5xl leading-extra-tight sm:text-6xl lg:text-7xl", className)}
+            className={cn("text-5xl leading-extra-tight sm:text-6xl lg:text-7xl", className)}
             {...rest}
         />
     );
@@ -48,16 +48,16 @@ export function H2({ className, ...rest }: GeneralHeadingProps) {
     return (
         <Heading
             as="h2"
-            className={twMerge("text-lg leading-[1.75] sm:text-xl lg:text-2xl", className)}
+            className={cn("text-lg leading-[1.75] sm:text-xl lg:text-2xl", className)}
             {...rest}
         />
     );
 }
 
 export function H3({ className, ...rest }: GeneralHeadingProps) {
-    return <Heading as="h3" className={twMerge("text-lg lg:text-xl", className)} {...rest} />;
+    return <Heading as="h3" className={cn("text-lg lg:text-xl", className)} {...rest} />;
 }
 
 export function H4({ className, ...rest }: GeneralHeadingProps) {
-    return <Heading as="h4" className={twMerge("text-[18px] lg:text-base", className)} {...rest} />;
+    return <Heading as="h4" className={cn("text-[18px] lg:text-base", className)} {...rest} />;
 }

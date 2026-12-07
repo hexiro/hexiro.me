@@ -8,7 +8,7 @@ import { Link } from "@/components/ui/Links";
 
 import useSelectedRouteIndex from "@/hooks/useSelectedRouteIndex";
 
-import { twMerge } from "tailwind-merge";
+import { cn } from "cn";
 
 export function PagePrevNavigation() {
     const selectedIndex = useSelectedRouteIndex();
@@ -71,14 +71,14 @@ function PageEndNavigation({
             // @ts-expect-error ts doesn't recognize that href can't be undefined when using Link
             href={href}
             aria-disabled={disabled}
-            className={twMerge(
+            className={cn(
                 "justify-left group flex items-center text-base text-text focus-visible:outline-hidden aria-disabled:cursor-not-allowed aria-disabled:line-through aria-disabled:opacity-50",
                 className
             )}
             onClick={onClick}
         >
             <Icon
-                className={twMerge(
+                className={cn(
                     "text-text transition-transform duration-[225ms] group-aria-disabled:translate-y-0",
                     iconClassName
                 )}

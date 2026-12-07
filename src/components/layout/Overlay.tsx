@@ -7,7 +7,7 @@ import type {
 
 import { ExternalLink, Link } from "@/components/ui/Links";
 
-import { twMerge } from "tailwind-merge";
+import { cn } from "cn";
 
 const COMMON_CLASS_NAMES =
     "static before:cursor-inherit before:block before:absolute before:top-0 before:left-0 before:z-[5] before:w-full before:h-full focus-visible:outline-hidden";
@@ -23,7 +23,7 @@ export function LinkOverlay({
     ...props
 }: PropsWithChildren<LinkOverlayProps>) {
     return (
-        <Link className={twMerge(COMMON_CLASS_NAMES, className)} {...props}>
+        <Link className={cn(COMMON_CLASS_NAMES, className)} {...props}>
             {children}
         </Link>
     );
@@ -45,7 +45,7 @@ export function ExternalLinkOverlay({
         <ExternalLink
             tabIndex={-1}
             href={href}
-            className={twMerge(COMMON_CLASS_NAMES, className)}
+            className={cn(COMMON_CLASS_NAMES, className)}
             {...props}
         >
             {children}
@@ -67,7 +67,7 @@ export function ButtonOverlay({ className, children, onClick, ...props }: Button
             // z-10 outline-hidden  truncate font-mono font-bold normal-case text-text
             // static before:cursor-inherit before:block before:absolute before:top-0 before:left-0 before:z-[5] before:w-full before:h-full focus-visible:outline-hidden
             // static before:cursor-inherit before:block before:absolute before:top-0 before:left-0 before:z-[5] before:w-full before:h-full focus-visible:outline-hidden";
-            className={twMerge(className, COMMON_CLASS_NAMES)}
+            className={cn(className, COMMON_CLASS_NAMES)}
             onClick={onClick}
         >
             {children}

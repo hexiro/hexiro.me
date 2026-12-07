@@ -6,7 +6,7 @@ import { H4 } from "@/components/ui/Headings";
 import { ExternalLinkIcon } from "@/components/ui/Icons";
 import { ExternalLink } from "@/components/ui/Links";
 
-import { twMerge } from "tailwind-merge";
+import { cn } from "cn";
 
 interface SocialCardProps {
     readonly skill: ISkill;
@@ -21,7 +21,7 @@ export default function SkillCard({ skill, className }: SocialCardProps) {
             isHoverable
             isFocusable
             as="li"
-            className={twMerge(
+            className={cn(
                 "flex w-full flex-row justify-between gap-x-1 px-[8%] md:px-8",
                 className
             )}

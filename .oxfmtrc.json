@@ -10,7 +10,7 @@
     "arrowParens": "always",
     "sortPackageJson": false,
     "sortTailwindcss": {
-        "functions": ["twMerge"],
+        "functions": ["cn"],
         "attributes": ["childrenClassName"],
         "stylesheet": "./src/styles/globals.css"
     },

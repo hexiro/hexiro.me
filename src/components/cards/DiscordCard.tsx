@@ -7,7 +7,7 @@ import { H2, H3 } from "@/components/ui/Headings";
 
 import useDiscordState from "@/hooks/useDiscordState";
 
-import { twMerge } from "tailwind-merge";
+import { cn } from "cn";
 
 const SPECIAL_CHARS = "!@#$%^&?";
 
@@ -15,7 +15,7 @@ export function DiscordCard({ className }: { readonly className?: string }) {
     const state = useDiscordState();
 
     return (
-        <Card className={twMerge("w-full sm:w-auto", className)}>
+        <Card className={cn("w-full sm:w-auto", className)}>
             <div className="flex flex-col gap-6 sm:gap-8">
                 <div className="flex flex-row gap-x-4">
                     <div className="relative h-14 w-14 shrink-0 md:h-16 md:w-16">
@@ -104,7 +104,7 @@ function StatusIndicator({
 }: PropsWithChildren<{ readonly className?: string }>) {
     return (
         <div
-            className={twMerge(
+            className={cn(
                 "absolute right-[-3px] bottom-[-1px] h-[22px] w-[22px] rounded-full border-[5px] border-background-secondary bg-[#B6B6B6] md:h-6 md:w-6",
                 className
             )}
@@ -116,7 +116,7 @@ function StatusIndicator({
 
 function PresenceLine({ className, children }: PropsWithChildren<{ readonly className?: string }>) {
     return (
-        <p className={twMerge("truncate font-mono text-[16px] leading-tight text-text", className)}>
+        <p className={cn("truncate font-mono text-[16px] leading-tight text-text", className)}>
             {children}
         </p>
     );

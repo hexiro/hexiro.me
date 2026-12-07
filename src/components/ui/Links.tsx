@@ -7,7 +7,7 @@ import type {
 } from "react";
 import { forwardRef } from "react";
 
-import { twMerge } from "tailwind-merge";
+import { cn } from "cn";
 
 interface LinksProps extends ComponentProps<typeof NextLink> {
     readonly "aria-label": string;
@@ -36,7 +36,7 @@ export function ExternalLink({
 }: ExternalLinkProps) {
     return (
         <a
-            className={twMerge(
+            className={cn(
                 "z-10 outline-hidden",
                 isFocusable && "rounded-xs ring-text/50 transition-all focus-visible:ring-2",
                 isHoverable && "transition-all hover:-translate-y-[2px]",

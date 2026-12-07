@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
 
-import { twMerge } from "tailwind-merge";
+import { cn } from "cn";
 
 interface CardProps<T extends ElementType> {
     readonly as?: T;
@@ -23,7 +23,7 @@ export function Card<T extends ElementType = "div">({
     return (
         <Component
             {...props}
-            className={twMerge(
+            className={cn(
                 "group relative inline-block rounded-md border-2 border-white/10 bg-background-secondary px-8 py-6 shadow-lg outline-hidden",
                 isHoverable && "transition-all duration-[225ms] ease-in-out",
                 (isHoverable === true || isHoverable === "translate-y") &&
@@ -50,7 +50,7 @@ export function SecondaryCard<T extends ElementType = "div">({
 
     return (
         <Component
-            className={twMerge(
+            className={cn(
                 "relative inline-block rounded-[4px] border-2 border-white/10 bg-white/5 p-5 shadow-xs",
                 className
             )}
