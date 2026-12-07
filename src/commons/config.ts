@@ -53,6 +53,7 @@ import {
 import type { Data as LanyardData } from "use-lanyard";
 
 // public
+export const SITE_URL = "https://hexiro.me";
 export const GITHUB = "hexiro";
 export const TWITTER = "hexiiro";
 export const DISCORD = "nathlod";

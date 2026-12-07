@@ -12,5 +12,3 @@ pnpm-debug.log*
 .env.local
 .graphqlrc.yaml
 tsconfig.tsbuildinfo
-public/robots.txt
-public/sitemap.xml
