@@ -1,9 +1,9 @@
 import Image from "next/image";
 import type { PropsWithChildren } from "react";
 
-import { HorizontalDivider } from "@/components/layout/Divider";
-import { Card, SecondaryCard } from "@/components/ui/Cards";
-import { H2, H3 } from "@/components/ui/Headings";
+import { HorizontalDivider } from "@/components/layout/divider";
+import { Card, SecondaryCard } from "@/components/ui/cards";
+import { H2, H3 } from "@/components/ui/headings";
 
 import useDiscordState from "@/hooks/useDiscordState";
 

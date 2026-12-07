@@ -1,10 +1,10 @@
 import type { ISkill } from "@/commons/config";
 
-import { ExternalLinkOverlay } from "@/components/layout/Overlay";
-import { Card } from "@/components/ui/Cards";
-import { H4 } from "@/components/ui/Headings";
-import { ExternalLinkIcon } from "@/components/ui/Icons";
-import { ExternalLink } from "@/components/ui/Links";
+import { ExternalLinkOverlay } from "@/components/layout/overlay";
+import { Card } from "@/components/ui/cards";
+import { H4 } from "@/components/ui/headings";
+import { ExternalLinkIcon } from "@/components/ui/icons";
+import { ExternalLink } from "@/components/ui/links";
 
 import { cn } from "cn";
 

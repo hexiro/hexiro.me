@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes } from "react";
 
-import LanguageIcon from "@/components/ui/LanguageIcon";
+import LanguageIcon from "@/components/ui/language-icon";
 
 import { cn } from "cn";
 

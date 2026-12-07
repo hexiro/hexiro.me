@@ -5,7 +5,7 @@ import type {
     PropsWithChildren,
 } from "react";
 
-import { ExternalLink, Link } from "@/components/ui/Links";
+import { ExternalLink, Link } from "@/components/ui/links";
 
 import { cn } from "cn";
 

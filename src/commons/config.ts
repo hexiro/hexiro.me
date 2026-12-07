@@ -1,4 +1,4 @@
-import type { IconType } from "@/components/ui/Icons";
+import type { IconType } from "@/components/ui/icons";
 import {
     HomeIcon,
     AboutIcon,
@@ -48,7 +48,7 @@ import {
     GoIcon,
     CSharpIcon,
     JavaIcon,
-} from "@/components/ui/Icons";
+} from "@/components/ui/icons";
 
 import type { Data as LanyardData } from "use-lanyard";
 

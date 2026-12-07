@@ -1,12 +1,12 @@
 import { currentAge, ROUTES_META } from "@/commons/config";
 
-import { HorizontalDividerWithText } from "@/components/layout/Divider";
-import { H1, H2 } from "@/components/ui/Headings";
+import { HorizontalDividerWithText } from "@/components/layout/divider";
+import { H1, H2 } from "@/components/ui/headings";
 
-import { DiscordCard } from "@/components/cards/DiscordCard";
-import { RouteCard } from "@/components/cards/RouteCard";
+import { DiscordCard } from "@/components/cards/discord-card";
+import { RouteCard } from "@/components/cards/route-card";
 
-import { Seo } from "@/layout/Seo";
+import { Seo } from "@/layout/seo";
 
 const NAME = "Home";
 const DESCRIPTION = `a ${currentAge()} year old Software Engineer.`;

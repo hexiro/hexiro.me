@@ -1,16 +1,16 @@
 import type { GetStaticProps } from "next";
 import { useState } from "react";
 
-import { H1, H2 } from "@/components/ui/Headings";
-import { TopicButton } from "@/components/ui/Topics";
+import { H1, H2 } from "@/components/ui/headings";
+import { TopicButton } from "@/components/ui/topics";
 
-import ButtonCard from "@/components/cards/ButtonCard";
-import { ProjectCard } from "@/components/cards/ProjectCard";
+import ButtonCard from "@/components/cards/button-card";
+import { ProjectCard } from "@/components/cards/project-card";
 
 import type { IProject } from "@/data/projects";
 import { fetchProjects } from "@/data/projects";
 
-import { Seo } from "@/layout/Seo";
+import { Seo } from "@/layout/seo";
 
 import { cn } from "cn";
 

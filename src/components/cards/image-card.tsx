@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Card } from "@/components/ui/Cards";
+import { Card } from "@/components/ui/cards";
 
 import { cn } from "cn";
 

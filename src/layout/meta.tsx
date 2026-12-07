@@ -1,7 +1,7 @@
 import type { NextFont } from "next/dist/compiled/@next/font";
 import Script from "next/script";
 
-import { GlobalSeo } from "@/layout/Seo";
+import { GlobalSeo } from "@/layout/seo";
 
 interface MetaProps {
     readonly sansFont: NextFont;

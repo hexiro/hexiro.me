@@ -5,9 +5,9 @@ import { useRef } from "react";
 import type { IRoute } from "@/commons/config";
 import { ROUTES } from "@/commons/config";
 
-import { VerticalDivider } from "@/components/layout/Divider";
-import { H1 } from "@/components/ui/Headings";
-import { Link } from "@/components/ui/Links";
+import { VerticalDivider } from "@/components/layout/divider";
+import { H1 } from "@/components/ui/headings";
+import { Link } from "@/components/ui/links";
 
 import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
 import useSelectedRouteIndex from "@/hooks/useSelectedRouteIndex";

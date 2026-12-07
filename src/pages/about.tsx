@@ -3,14 +3,14 @@ import type { ComponentProps, PropsWithChildren } from "react";
 
 import { currentAge, SOCIALS_MAP } from "@/commons/config";
 
-import { H1, H2, H3 } from "@/components/ui/Headings";
+import { H1, H2, H3 } from "@/components/ui/headings";
 
-import { ContactCard } from "@/components/cards/ContactCard";
-import { ImageCard } from "@/components/cards/ImageCard";
+import { ContactCard } from "@/components/cards/contact-card";
+import { ImageCard } from "@/components/cards/image-card";
 
 import bedSelfieSrc from "@/images/bed_selfie.jpg";
 import codeSelfieSrc from "@/images/code_selfie.jpg";
-import { Seo } from "@/layout/Seo";
+import { Seo } from "@/layout/seo";
 
 import { cn } from "cn";
 

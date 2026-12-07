@@ -4,11 +4,11 @@ import { useState } from "react";
 import { ICON_SWITCH, ICON_SWITCH_TRANSITION } from "@/commons/animations";
 import type { ISocial } from "@/commons/config";
 
-import { ButtonOverlay, ExternalLinkOverlay } from "@/components/layout/Overlay";
-import { Card } from "@/components/ui/Cards";
-import { H3 } from "@/components/ui/Headings";
-import { CheckIcon, CopyIcon, ExternalLinkIcon, XIcon } from "@/components/ui/Icons";
-import { ExternalLink } from "@/components/ui/Links";
+import { ButtonOverlay, ExternalLinkOverlay } from "@/components/layout/overlay";
+import { Card } from "@/components/ui/cards";
+import { H3 } from "@/components/ui/headings";
+import { CheckIcon, CopyIcon, ExternalLinkIcon, XIcon } from "@/components/ui/icons";
+import { ExternalLink } from "@/components/ui/links";
 
 import { cn } from "cn";
 import copy from "copy-to-clipboard";

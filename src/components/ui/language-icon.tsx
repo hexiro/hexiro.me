@@ -1,11 +1,11 @@
-import type { IconProps } from "@/components/ui/Icons";
+import type { IconProps } from "@/components/ui/icons";
 import {
     PythonIcon,
     TypeScriptIcon,
     GoIcon,
     RustIcon,
     JavaScriptIcon,
-} from "@/components/ui/Icons";
+} from "@/components/ui/icons";
 
 interface LanguageProps extends IconProps {
     readonly name: string | null;

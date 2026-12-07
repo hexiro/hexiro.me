@@ -1,7 +1,7 @@
 import type { IRouteMeta } from "@/commons/config";
 
-import { LinkOverlay } from "@/components/layout/Overlay";
-import { Card } from "@/components/ui/Cards";
+import { LinkOverlay } from "@/components/layout/overlay";
+import { Card } from "@/components/ui/cards";
 
 import { cn } from "cn";
 

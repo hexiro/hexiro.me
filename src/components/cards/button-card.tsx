@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-import { Card } from "@/components/ui/Cards";
+import { Card } from "@/components/ui/cards";
 
 import { cn } from "cn";
 

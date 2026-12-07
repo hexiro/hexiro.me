@@ -1,10 +1,10 @@
 import { SKILLS } from "@/commons/config";
 
-import { H1, H2, H3 } from "@/components/ui/Headings";
+import { H1, H2, H3 } from "@/components/ui/headings";
 
-import SkillCard from "@/components/cards/SkillCard";
+import SkillCard from "@/components/cards/skill-card";
 
-import { Seo } from "@/layout/Seo";
+import { Seo } from "@/layout/seo";
 
 const NAME = "Skills";
 const DESCRIPTION = "My skills with modern technology.";

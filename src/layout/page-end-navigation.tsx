@@ -2,9 +2,9 @@ import type { MouseEventHandler, PropsWithChildren } from "react";
 
 import { NAV_PATHS } from "@/commons/config";
 
-import type { IconType } from "@/components/ui/Icons";
-import { ArrowUpIcon, ArrowDownIcon } from "@/components/ui/Icons";
-import { Link } from "@/components/ui/Links";
+import type { IconType } from "@/components/ui/icons";
+import { ArrowUpIcon, ArrowDownIcon } from "@/components/ui/icons";
+import { Link } from "@/components/ui/links";
 
 import useSelectedRouteIndex from "@/hooks/useSelectedRouteIndex";
 

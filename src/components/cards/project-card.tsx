@@ -1,9 +1,9 @@
-import { VerticalDivider } from "@/components/layout/Divider";
-import { ExternalLinkOverlay } from "@/components/layout/Overlay";
-import { Card } from "@/components/ui/Cards";
-import { ExternalLinkIcon, PackageIcon, StarsIcon } from "@/components/ui/Icons";
-import { ExternalLink } from "@/components/ui/Links";
-import { Topic } from "@/components/ui/Topics";
+import { VerticalDivider } from "@/components/layout/divider";
+import { ExternalLinkOverlay } from "@/components/layout/overlay";
+import { Card } from "@/components/ui/cards";
+import { ExternalLinkIcon, PackageIcon, StarsIcon } from "@/components/ui/icons";
+import { ExternalLink } from "@/components/ui/links";
+import { Topic } from "@/components/ui/topics";
 
 import type { IProject } from "@/data/projects";
 
