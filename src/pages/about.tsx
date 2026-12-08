@@ -8,7 +8,7 @@ import { H1, H2, H3 } from "@/components/ui/headings";
 import { ContactCard } from "@/components/cards/contact-card";
 import { ImageCard } from "@/components/cards/image-card";
 
-import codeSelfieSrc from "@/images/code_selfie.jpg";
+import codeSelfieSrc from "@/images/code_selfie.webp";
 import outdoorSelfieSrc from "@/images/outdoor_selfie.webp";
 import { Seo } from "@/layout/seo";
 
