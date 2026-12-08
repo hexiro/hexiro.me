@@ -9,6 +9,8 @@ export async function fetchGithubGraphQL<T>(query: string): Promise<T> {
         },
         body: JSON.stringify({ query }),
     });
+    if (!resp.ok)
+        throw new Error(`GitHub GraphQL request failed: ${resp.status} ${await resp.text()}`);
     return (await resp.json()) as T;
 }
 
