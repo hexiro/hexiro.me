@@ -107,7 +107,7 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
                                 ) : copiedSuccess ? (
                                     <CheckIcon />
                                 ) : (
-                                    <XIcon className="text-red-400" />
+                                    <XIcon className="text-red" />
                                 )}
                             </motion.span>
                         </AnimatePresence>
