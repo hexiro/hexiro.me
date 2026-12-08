@@ -30,6 +30,7 @@ export function GlobalSeo() {
         <Head>
             <title>NL</title>
             <meta key="robots" name="robots" content="index,follow" />
+            <meta key="viewport" name="viewport" content="width=device-width, initial-scale=1" />
             <meta key="theme-color" name="theme-color" content={themeColor} />
             <meta key="twitter:card" name="twitter:card" content="summary_large_image" />
             <meta key="twitter:site" name="twitter:site" content={`@${TWITTER}`} />
