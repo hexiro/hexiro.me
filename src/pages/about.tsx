@@ -8,8 +8,8 @@ import { H1, H2, H3 } from "@/components/ui/headings";
 import { ContactCard } from "@/components/cards/contact-card";
 import { ImageCard } from "@/components/cards/image-card";
 
-import bedSelfieSrc from "@/images/bed_selfie.jpg";
 import codeSelfieSrc from "@/images/code_selfie.jpg";
+import outdoorSelfieSrc from "@/images/outdoor_selfie.webp";
 import { Seo } from "@/layout/seo";
 
 import { cn } from "cn";
@@ -37,8 +37,8 @@ export default function AboutPage() {
                 <AboutSection isSingle heading="whoami" text={INTRO}>
                     <ImageCard className="relative gap-6 xl:grid-flow-row">
                         <AboutImage
-                            src={bedSelfieSrc}
-                            alt="me (Nathan Lodge) laying in bed smirking"
+                            src={outdoorSelfieSrc}
+                            alt="me (Nathan Lodge) smiling outside"
                             className="hidden sm:block xl:order-1"
                         />
                         <AboutImage
