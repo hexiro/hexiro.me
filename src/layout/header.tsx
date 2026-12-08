@@ -1,6 +1,6 @@
 import type { RefObject } from "react";
 import { memo } from "react";
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 import type { IRoute } from "@/commons/config";
 import { ROUTES } from "@/commons/config";
@@ -9,7 +9,6 @@ import { VerticalDivider } from "@/components/layout/divider";
 import { H1 } from "@/components/ui/headings";
 import { Link } from "@/components/ui/links";
 
-import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
 import useSelectedRouteIndex from "@/hooks/useSelectedRouteIndex";
 
 import { motion } from "motion/react";
@@ -110,7 +109,7 @@ function NavRouteSelectedIndicator({ isSelected }: NavRouteSelectedIndicatorProp
 function HeaderFog() {
     const ref = useRef<HTMLDivElement>(null);
 
-    useIsomorphicLayoutEffect(() => {
+    useLayoutEffect(() => {
         if (!ref.current) return;
 
         const el = ref.current;

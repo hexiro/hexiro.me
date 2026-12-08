@@ -1,11 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 
 import { DISCORD_SNOWFLAKE, INITIAL_DISCORD_STATE } from "@/commons/config";
 
 import type { DiscordPresenceState } from "@/data/discord";
 import { parsePresence } from "@/data/discord";
-
-import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
 
 import type { Data as LanyardData } from "use-lanyard";
 import { useLanyardWS } from "use-lanyard";
@@ -19,7 +17,7 @@ export default function useDiscordState(): DiscordPresenceState {
         | undefined
         | null;
 
-    useIsomorphicLayoutEffect(() => {
+    useLayoutEffect(() => {
         if (typeof window === "undefined") return;
 
         const stateJson = window.sessionStorage.getItem("discord-state");
@@ -34,6 +32,7 @@ export default function useDiscordState(): DiscordPresenceState {
             return;
         }
 
+        // oxlint-disable-next-line react/set-state-in-effect
         setCachedState(parsedPresence);
     }, []);
 
