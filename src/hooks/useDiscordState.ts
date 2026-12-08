@@ -18,8 +18,6 @@ export default function useDiscordState(): DiscordPresenceState {
         | null;
 
     useLayoutEffect(() => {
-        if (typeof window === "undefined") return;
-
         const stateJson = window.sessionStorage.getItem("discord-state");
         if (stateJson === null) return;
 
