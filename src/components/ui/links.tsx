@@ -1,11 +1,5 @@
 import NextLink from "next/link";
-import type {
-    AnchorHTMLAttributes,
-    ComponentProps,
-    ForwardRefExoticComponent,
-    ReactNode,
-} from "react";
-import { forwardRef } from "react";
+import type { AnchorHTMLAttributes, ComponentProps, ReactNode } from "react";
 
 import { cn } from "cn";
 
@@ -13,9 +7,9 @@ interface LinksProps extends ComponentProps<typeof NextLink> {
     readonly "aria-label": string;
 }
 
-export const Link: ForwardRefExoticComponent<LinksProps> = forwardRef((props, ref) => (
-    <NextLink ref={ref} scroll={false} {...props} />
-));
+export function Link(props: LinksProps) {
+    return <NextLink scroll={false} {...props} />;
+}
 
 interface ExternalLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
     readonly href: string;
