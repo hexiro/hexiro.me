@@ -23,7 +23,7 @@ const MAIN_HOBBIES =
     "For fun, I like to hang out with my friends, watch movies and TV shows, listen to music, and play video games. My favorite movie genres are psychological thrillers, drama, and crime, but I'm a big fan of all kinds of films, new and old. I also like listening to music, primarily trap and cloud rap.";
 
 const VIDEO_GAMES =
-    "My favorite video game genres are first-person shooters, and single-player games. My favorite first-person shooter is Counter-Strike 2, which I play when I'm feeling competitive. My premier rank is ~13,000 as of writing this, and I'm FACEIT level 6. When I'm relaxing or on the go, I like to play Minecraft, Satisfactory, Bloons TD6, Stardew Valley, and other single-player games. I've been also playing some story-style games recently and I've enjoyed playing GTA 5, GTA 4, GTA San Andreas, Saints Row 2, Portal, and Portal 2.";
+    "My favorite video game genres are first-person shooters, and single-player games. My favorite first-person shooter is Counter-Strike 2, which I play when I'm feeling competitive. When I'm relaxing or on the go, I like to play Minecraft, Satisfactory, Bloons TD6, Stardew Valley, and other single-player games. I've been also playing some story-style games recently and I've enjoyed playing GTA 5, GTA 4, GTA San Andreas, Saints Row 2, Portal, and Portal 2.";
 
 export default function AboutPage() {
     return (
