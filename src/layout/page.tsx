@@ -12,7 +12,7 @@ export default function Page({ fonts, children }: PageProps) {
     return (
         <div
             className={cn(
-                "relative flex h-full min-h-screen w-full min-w-screen flex-col overflow-x-hidden overflow-y-auto bg-background md:flex-row",
+                "relative flex h-full min-h-screen w-full min-w-screen flex-col overflow-x-hidden overflow-y-auto bg-background font-sans md:flex-row",
                 ...fonts.map((font) => font.variable)
             )}
         >

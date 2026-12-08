@@ -30,7 +30,7 @@ const monospaceFont = NotoSansMono({
 export default function App({ Component, pageProps }: AppProps) {
     return (
         <>
-            <Meta sansFont={sansFont} />
+            <Meta />
             <Page fonts={[sansFont, monospaceFont]}>
                 <Header />
                 <Content>

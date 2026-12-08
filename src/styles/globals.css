@@ -118,7 +118,7 @@
     }
 
     body {
-        @apply bg-background font-sans;
+        @apply bg-background;
     }
 
     svg {
