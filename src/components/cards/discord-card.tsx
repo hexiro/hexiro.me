@@ -49,7 +49,7 @@ export function DiscordCard({ className }: { readonly className?: string }) {
                     <div className="relative hidden h-16 w-16 shrink-0 self-center xs:block sm:h-[100px] sm:w-[100px]">
                         {state.ide ? (
                             <Image
-                                priority
+                                preload
                                 width={100}
                                 height={100}
                                 src={state.ide.images.large.src}

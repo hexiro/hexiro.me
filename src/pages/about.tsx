@@ -42,7 +42,7 @@ export default function AboutPage() {
                             className="hidden sm:block xl:order-1"
                         />
                         <AboutImage
-                            priority
+                            preload
                             src={codeSelfieSrc}
                             alt="a reflection of me (Nathan Lodge) holding up a peace sign in front of a laptop with Visual Studio Code open"
                         />
@@ -98,7 +98,6 @@ function AboutSection({
 function AboutImage({ src, alt, className, ...props }: ComponentProps<typeof Image>) {
     return (
         <Image
-            priority
             src={src}
             alt={alt}
             className={cn(
