@@ -66,10 +66,10 @@ export function ProjectCard({ project, className, showLastUpdated }: ProjectCard
             </div>
             <div className="flex flex-col gap-y-4 pr-4">
                 <p className="line-clamp-3 min-h-[70px] text-pretty">
-                    {description.map(({ value, type }) =>
+                    {description.map(({ value, type }, index) =>
                         type === "link" ? (
                             <ExternalLink
-                                key={value}
+                                key={index}
                                 isHoverable
                                 isFocusable
                                 href={value}
@@ -79,7 +79,7 @@ export function ProjectCard({ project, className, showLastUpdated }: ProjectCard
                                 {value}
                             </ExternalLink>
                         ) : (
-                            <span key={value}>{value}</span>
+                            <span key={index}>{value}</span>
                         )
                     )}
                 </p>

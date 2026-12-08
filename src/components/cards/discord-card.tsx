@@ -68,12 +68,12 @@ export function DiscordCard({ className }: { readonly className?: string }) {
                             {state.ide ? state.ide.name : "No IDE active"}
                         </span>
                         {state.ide ? (
-                            state.ide.lines.map((line) =>
+                            state.ide.lines.map((line, lineIndex) =>
                                 line[0] ? (
-                                    <PresenceLine key={line[0].text}>
-                                        {line.map((chunk) => (
+                                    <PresenceLine key={lineIndex}>
+                                        {line.map((chunk, chunkIndex) => (
                                             <span
-                                                key={chunk.text}
+                                                key={chunkIndex}
                                                 className={
                                                     chunk.highlighted
                                                         ? "font-bold text-green"
