@@ -2,6 +2,10 @@
 module.exports = {
     reactStrictMode: true,
     poweredByHeader: false,
+    agentRules: false,
+    experimental: {
+        agentUpgrade: false,
+    },
     i18n: {
         locales: ["en"],
         defaultLocale: "en",
