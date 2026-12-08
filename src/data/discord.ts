@@ -1,5 +1,3 @@
-import { DISCORD_SNOWFLAKE } from "@/commons/config";
-
 import type { Data as LanyardData, Activity as LanyardActivity, DiscordUser } from "use-lanyard";
 
 export interface DiscordPresenceState {
@@ -75,7 +73,7 @@ function parseAvatar(discordUser: DiscordUser, size: number): DiscordPresenceIma
     if (!discordUser.avatar) return parseDefaultAvatar(discordUser);
 
     return {
-        src: `https://cdn.discordapp.com/avatars/${DISCORD_SNOWFLAKE}/${discordUser.avatar}.webp?size=${Math.round(size)}`,
+        src: `https://cdn.discordapp.com/avatars/${discordUser.id}/${discordUser.avatar}.webp?size=${Math.round(size)}`,
         alt: `${discordUser.username}'s Discord Avatar`,
     };
 }
