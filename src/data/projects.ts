@@ -130,11 +130,12 @@ function parseProjects(repositories: RepositoryData[], pinnedItems: PinnedItemDa
 }
 
 function parseProject(repository: RepositoryData, pinnedItems: PinnedItemData[]): IProject | null {
+    if (repository.description === null) return null;
+
     const { totalSize } = repository.languages;
 
     // each language has to be at least 10% of the total size of the repository
     const languages = repository.languages.edges
-        .sort((a, b) => b.size - a.size)
         .filter(({ size }) => size / totalSize >= 0.1)
         .map(({ node }) => node.name.toLowerCase())
         .slice(0, 3);
@@ -155,8 +156,6 @@ function parseProject(repository: RepositoryData, pinnedItems: PinnedItemData[])
 
         topics.splice(packageTopicIndex, 1);
     }
-
-    if (repository.description === null) return null;
 
     const description = parseDescription(repository.description);
     const pinnedIndex = parsePinnedIndex(repository, pinnedItems);
