@@ -44,11 +44,6 @@ export function GlobalSeo() {
             <meta key="og:site_name" property="og:site_name" content="Nathan Lodge" />
             <meta key="application-name" name="application-name" content="NL" />
             <meta key="apple-mobile-web-app-title" name="apple-mobile-web-app-title" content="NL" />
-            <meta
-                key="msapplication-TileColor"
-                name="msapplication-TileColor"
-                content={themeColor}
-            />
             <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
             <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
             <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
