@@ -81,7 +81,7 @@ export const INITIAL_DISCORD_STATE = {
         discriminator: "0",
         bot: false,
         avatar_decoration_data: null,
-        avatar: "913109c934f25b926c9942521bc4442a",
+        avatar: "cd2a53da9eb5d800e48f712506e83318",
     },
     spotify: null,
     listening_to_spotify: false,
