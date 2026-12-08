@@ -17,6 +17,7 @@ export function PagePrevNavigation() {
     return (
         <PageEndNavigation
             href={prevRoute}
+            aria-label="go to the previous page"
             icon={ArrowUpIcon}
             className="mt-2 mb-8"
             iconClassName="group-hover:-translate-y-[5px] group-focus-visible:-translate-y-[5px]"
@@ -33,6 +34,7 @@ export function PageNextNavigation() {
     return (
         <PageEndNavigation
             href={nextRoute}
+            aria-label="go to the next page"
             icon={ArrowDownIcon}
             className="mt-8 mb-2"
             iconClassName="group-hover:translate-y-[5px] group-focus-visible:translate-y-[5px]"
@@ -44,6 +46,7 @@ export function PageNextNavigation() {
 
 interface PageEndNavigationProps {
     readonly href: string | undefined;
+    readonly "aria-label": string;
     readonly icon: IconType;
     readonly className?: string;
     readonly iconClassName?: string;
@@ -51,6 +54,7 @@ interface PageEndNavigationProps {
 
 function PageEndNavigation({
     href,
+    "aria-label": ariaLabel,
     icon: Icon,
     className,
     iconClassName,
@@ -58,18 +62,14 @@ function PageEndNavigation({
 }: PropsWithChildren<PageEndNavigationProps>) {
     const AnchorElement = href ? Link : "a";
     const disabled = !href;
-
-    let onClick: MouseEventHandler<HTMLAnchorElement> | undefined;
-
-    if (disabled) {
-        href = "/";
-        onClick = (e) => e.preventDefault();
-    }
+    const onClick: MouseEventHandler<HTMLAnchorElement> | undefined = disabled
+        ? (e) => e.preventDefault()
+        : undefined;
 
     return (
         <AnchorElement
-            // @ts-expect-error ts doesn't recognize that href can't be undefined when using Link
-            href={href}
+            href={href ?? "/"}
+            aria-label={ariaLabel}
             aria-disabled={disabled}
             className={cn(
                 "justify-left group flex items-center text-base text-text focus-visible:outline-hidden aria-disabled:cursor-not-allowed aria-disabled:line-through aria-disabled:opacity-50",
