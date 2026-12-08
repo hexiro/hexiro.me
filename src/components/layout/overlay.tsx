@@ -64,9 +64,6 @@ export function ButtonOverlay({ className, children, onClick, ...props }: Button
         <button
             type="button"
             {...props}
-            // z-10 outline-hidden  truncate font-mono font-bold normal-case text-text
-            // static before:cursor-inherit before:block before:absolute before:top-0 before:left-0 before:z-[5] before:w-full before:h-full focus-visible:outline-hidden
-            // static before:cursor-inherit before:block before:absolute before:top-0 before:left-0 before:z-[5] before:w-full before:h-full focus-visible:outline-hidden";
             className={cn(className, COMMON_CLASS_NAMES)}
             onClick={onClick}
         >

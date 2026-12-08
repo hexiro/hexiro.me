@@ -97,10 +97,7 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
                                 exit="exit"
                                 variants={ICON_SWITCH}
                                 transition={ICON_SWITCH_TRANSITION}
-                                className={cn(
-                                    "transition-transform group-hover:-translate-y-[2px]"
-                                    // isBoth && "rounded-xs ring-text/50 transition-all focus-visible:ring-2"
-                                )}
+                                className="transition-transform group-hover:-translate-y-[2px]"
                             >
                                 {copiedSuccess === null ? (
                                     <CopyIcon />
