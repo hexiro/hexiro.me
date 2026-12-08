@@ -1,7 +1,7 @@
 import { GITHUB_TOKEN } from "@/commons/config";
 
-export async function fetchGithubGraphQL(query: string): Promise<Response> {
-    return fetch("https://api.github.com/graphql", {
+export async function fetchGithubGraphQL<T>(query: string): Promise<T> {
+    const resp = await fetch("https://api.github.com/graphql", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -9,6 +9,7 @@ export async function fetchGithubGraphQL(query: string): Promise<Response> {
         },
         body: JSON.stringify({ query }),
     });
+    return (await resp.json()) as T;
 }
 
 // copy of https://github.com/jane/gql-compress

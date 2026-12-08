@@ -30,8 +30,7 @@ type JsonType = {
 };
 
 export async function fetchProjects(): Promise<IProject[]> {
-    const resp = await fetchGithubGraphQL(PROJECTS_QUERY);
-    const json = (await resp.json()) as JsonType;
+    const json = await fetchGithubGraphQL<JsonType>(PROJECTS_QUERY);
 
     const {
         pinnedItems: { nodes: pinnedItems },
