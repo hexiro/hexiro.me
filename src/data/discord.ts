@@ -72,26 +72,24 @@ function parseDiscordUser(
 }
 
 function parseAvatar(discordUser: DiscordUser, size: number): DiscordPresenceImage {
-    size = Math.round(size);
-    let src: string;
-    let alt: string;
+    if (!discordUser.avatar) return parseDefaultAvatar(discordUser);
 
-    if (discordUser.avatar) {
-        src = `https://cdn.discordapp.com/avatars/${DISCORD_SNOWFLAKE}/${discordUser.avatar}.webp?size=${size}`;
-        alt = `${discordUser.username}'s Discord Avatar`;
-    } else {
-        let avatarNum: number;
-        if (discordUser.discriminator !== "0") {
-            avatarNum = Number(discordUser.discriminator) % 5;
-        } else {
-            avatarNum = 1;
-        }
+    return {
+        src: `https://cdn.discordapp.com/avatars/${DISCORD_SNOWFLAKE}/${discordUser.avatar}.webp?size=${Math.round(size)}`,
+        alt: `${discordUser.username}'s Discord Avatar`,
+    };
+}
 
-        src = `https://cdn.discordapp.com/embed/avatars/${avatarNum}.png?size=${size}`;
-        alt = `Default Discord Avatar #${avatarNum}`;
-    }
+function parseDefaultAvatar({ id, discriminator }: DiscordUser): DiscordPresenceImage {
+    const avatarNum =
+        discriminator === "0"
+            ? Number((BigInt(id) >> BigInt(22)) % BigInt(6))
+            : Number(discriminator) % 5;
 
-    return { src, alt };
+    return {
+        src: `https://cdn.discordapp.com/embed/avatars/${avatarNum}.png`,
+        alt: `Default Discord Avatar #${avatarNum}`,
+    };
 }
 
 function parseActivity(activity: LanyardActivity): DiscordPresenceIDEState | null {
