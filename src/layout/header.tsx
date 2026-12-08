@@ -76,7 +76,7 @@ function NavRoute({ route, isSelected }: NavRouteProps) {
     const { name, path, icon: Icon } = route;
 
     return (
-        <div key={name} className="relative flex h-full w-full items-center drop-shadow-md">
+        <div className="relative flex h-full w-full items-center drop-shadow-md">
             <Link
                 href={path}
                 aria-label={`open ${name} page`}
