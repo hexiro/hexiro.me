@@ -104,6 +104,9 @@ function parseDescription(description: string): IExtractedSection[] {
         start = index + link.length;
     }
 
+    if (start < description.length)
+        sections.push({ value: description.slice(start), type: "text" });
+
     return sections;
 }
 
