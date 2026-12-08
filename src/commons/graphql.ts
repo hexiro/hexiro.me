@@ -4,7 +4,7 @@ export async function fetchGithubGraphQL(query: string): Promise<Response> {
     return fetch("https://api.github.com/graphql", {
         method: "POST",
         headers: {
-            ContentType: "application/json",
+            "Content-Type": "application/json",
             Authorization: `token ${GITHUB_TOKEN}`,
         },
         body: JSON.stringify({ query }),
