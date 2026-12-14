@@ -10,8 +10,6 @@ type DiscordUserStatus = "online" | "offline";
 interface DiscordUserState {
     displayName: string;
     username: string;
-    avatar: string;
-    alt: string;
     status: DiscordUserStatus;
 }
 
@@ -84,8 +82,6 @@ function parseDiscordUser(
     user: DiscordUser,
     status: LanyardData["discord_status"]
 ): DiscordUserState {
-    const avatar = parseAvatar(user, 80);
-
     if (status === "dnd") status = "online";
     if (status === "idle") status = "offline";
 
@@ -93,29 +89,6 @@ function parseDiscordUser(
         displayName: user.global_name ?? user.username,
         username: user.username,
         status,
-        avatar: avatar.src,
-        alt: avatar.alt,
-    };
-}
-
-function parseAvatar(discordUser: DiscordUser, size: number): DiscordPresenceImage {
-    if (!discordUser.avatar) return parseDefaultAvatar(discordUser);
-
-    return {
-        src: `https://cdn.discordapp.com/avatars/${discordUser.id}/${discordUser.avatar}.webp?size=${Math.round(size)}`,
-        alt: `${discordUser.username}'s Discord Avatar`,
-    };
-}
-
-function parseDefaultAvatar({ id, discriminator }: DiscordUser): DiscordPresenceImage {
-    const avatarNum =
-        discriminator === "0"
-            ? Number((BigInt(id) >> BigInt(22)) % BigInt(6))
-            : Number(discriminator) % 5;
-
-    return {
-        src: `https://cdn.discordapp.com/embed/avatars/${avatarNum}.png`,
-        alt: `Default Discord Avatar #${avatarNum}`,
     };
 }
 

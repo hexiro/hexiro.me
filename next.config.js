@@ -12,25 +12,11 @@ module.exports = {
     },
     images: {
         remotePatterns: [
-            // https://cdn.discordapp.com/avatars/...
-            {
-                protocol: "https",
-                hostname: "cdn.discordapp.com",
-                pathname: "/avatars/**",
-                port: "",
-            },
             // https://cdn.discordapp.com/app-assets/...
             {
                 protocol: "https",
                 hostname: "cdn.discordapp.com",
                 pathname: "/app-assets/**",
-                port: "",
-            },
-            // https://cdn.discordapp.com/embed/avatars/
-            {
-                protocol: "https",
-                hostname: "cdn.discordapp.com",
-                pathname: "/embed/avatars/**",
                 port: "",
             },
             // https://media.discordapp.net/external/...

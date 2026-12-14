@@ -16,6 +16,7 @@ import type { DiscordPresenceActivityState } from "@/data/discord";
 import useDiscordState from "@/hooks/useDiscordState";
 import useNavigationDirection from "@/hooks/useNavigationDirection";
 import useTimeElapsed from "@/hooks/useTimeElapsed";
+import avatarSrc from "@/images/outdoor_selfie_avatar.webp";
 
 import { cn } from "cn";
 import { AnimatePresence, motion } from "motion/react";
@@ -39,9 +40,10 @@ export function DiscordCard({ className }: { readonly className?: string }) {
                         <Image
                             fill
                             sizes="64px"
-                            src={state.user.avatar}
-                            alt={state.user.alt}
+                            src={avatarSrc}
+                            alt="me (Nathan Lodge) smiling outside"
                             draggable={false}
+                            placeholder="blur"
                             className="rounded-full object-cover"
                         />
                         {state.user.status === "online" ? (
