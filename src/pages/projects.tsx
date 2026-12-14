@@ -80,6 +80,7 @@ function ProjectsSection({ projects: initialProjects }: ProjectsSectionProps) {
                 break;
         }
 
+        // oxlint-disable-next-line unicorn/no-array-sort
         return projects.sort(sortFunction);
     };
 

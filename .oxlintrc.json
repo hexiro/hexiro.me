@@ -64,7 +64,8 @@
                 "prefer": "type-imports"
             }
         ],
-        "typescript/no-unnecessary-condition": "error"
+        "typescript/no-unnecessary-condition": "error",
+        "import/no-unassigned-import": ["warn", { "allow": ["**/*.css"] }]
     },
     "overrides": [
         {

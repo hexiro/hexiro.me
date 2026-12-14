@@ -69,6 +69,7 @@ export function ProjectCard({ project, className, showLastUpdated }: ProjectCard
                     {description.map(({ value, type }, index) =>
                         type === "link" ? (
                             <ExternalLink
+                                // oxlint-disable-next-line react/no-array-index-key
                                 key={index}
                                 isHoverable
                                 isFocusable
@@ -79,17 +80,22 @@ export function ProjectCard({ project, className, showLastUpdated }: ProjectCard
                                 {value}
                             </ExternalLink>
                         ) : (
-                            <span key={index}>{value}</span>
+                            <span
+                                // oxlint-disable-next-line react/no-array-index-key
+                                key={index}
+                            >
+                                {value}
+                            </span>
                         )
                     )}
                 </p>
                 <div className="flex flex-col gap-y-2">
                     <ul className="flex h-6.5 flex-row flex-wrap gap-x-2 overflow-hidden leading-none">
-                        {languages.map((name) => (
-                            <Topic key={name} isLanguage name={name} />
+                        {languages.map((language) => (
+                            <Topic key={language} isLanguage name={language} />
                         ))}
-                        {topics.map((name) => (
-                            <Topic key={name} name={name} />
+                        {topics.map((topic) => (
+                            <Topic key={topic} name={topic} />
                         ))}
                     </ul>
                     {showLastUpdated ? (

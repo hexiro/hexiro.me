@@ -15,9 +15,9 @@ interface HeadingProps {
 
 type GeneralHeadingProps = Omit<HeadingProps, "as">;
 
-function Heading({ as: Heading, green, mono, black, className, children }: HeadingProps) {
+function Heading({ as: Component, green, mono, black, className, children }: HeadingProps) {
     return (
-        <Heading
+        <Component
             className={cn(
                 "font-sans font-extrabold text-off-white",
                 green && "text-green",
@@ -27,7 +27,7 @@ function Heading({ as: Heading, green, mono, black, className, children }: Headi
             )}
         >
             {children}
-        </Heading>
+        </Component>
     );
 }
 

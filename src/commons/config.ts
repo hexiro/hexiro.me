@@ -462,5 +462,6 @@ export const SOCIALS_MAP = SOCIALS.reduce<Record<ISocialName, ISocial>>(
         acc[social.name] = social;
         return acc;
     },
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     {} as Record<ISocialName, ISocial>
 );

@@ -15,6 +15,7 @@ import { motion } from "motion/react";
 import { useDraggable } from "react-use-draggable-scroll";
 
 const Header = () => {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     const ref = useRef<HTMLElement>(null) as RefObject<HTMLElement>;
     const {
         events: { onMouseDown },
@@ -110,11 +111,10 @@ function HeaderFog() {
     const ref = useRef<HTMLDivElement>(null);
 
     useLayoutEffect(() => {
-        if (!ref.current) return;
-
         const el = ref.current;
         // parent is the header :)
-        const header = el.parentElement as HTMLElement;
+        const header = el?.parentElement;
+        if (!el || !header) return undefined;
 
         const onScroll = () => {
             // compute opacity based on pixels left to scroll

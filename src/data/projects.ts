@@ -45,6 +45,10 @@ export async function fetchProjects(): Promise<IProject[]> {
 const packageTopics = ["npm", "pypi"] as const;
 type PackageTopic = (typeof packageTopics)[number];
 
+function isPackageTopic(topic: string): topic is PackageTopic {
+    return (packageTopics as readonly string[]).includes(topic);
+}
+
 function parsePackageUrl(repository: RepositoryData, packageTopic: PackageTopic): string | null {
     switch (packageTopic) {
         case "npm":
@@ -59,30 +63,30 @@ function parsePackageUrl(repository: RepositoryData, packageTopic: PackageTopic)
 const URL_REGEX =
     /https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_+.~#?&/=]*)/gm;
 
-function parseDescription(description: string): IExtractedSection[] {
-    const isPublicUrl = (match: RegExpMatchArray): boolean => {
-        let url: URL;
-        try {
-            url = new URL(match[0]);
-        } catch {
-            // not valid url -- bad
-            return false;
-        }
+function isPublicUrl(match: RegExpMatchArray): boolean {
+    let url: URL;
+    try {
+        url = new URL(match[0]);
+    } catch {
+        // not valid url -- bad
+        return false;
+    }
 
-        let ip: ReturnType<typeof ipaddr.process>;
-        try {
-            ip = ipaddr.process(url.hostname);
-        } catch {
-            // not ip -- good
-            return true;
-        }
-
-        if (ip.kind() === "ipv6") return false;
-        if (ip.range() === "private") return false;
-
+    let ip: ReturnType<typeof ipaddr.process>;
+    try {
+        ip = ipaddr.process(url.hostname);
+    } catch {
+        // not ip -- good
         return true;
-    };
+    }
 
+    if (ip.kind() === "ipv6") return false;
+    if (ip.range() === "private") return false;
+
+    return true;
+}
+
+function parseDescription(description: string): IExtractedSection[] {
     let linkMatches: RegExpMatchArray[];
     linkMatches = Array.from(description.matchAll(URL_REGEX));
     linkMatches = linkMatches.filter(isPublicUrl);
@@ -146,15 +150,12 @@ function parseProject(repository: RepositoryData, pinnedItems: PinnedItemData[])
 
     let packageUrl: string | null = null;
 
-    const packageTopicIndex = topics.findIndex((topic) =>
-        packageTopics.includes(topic as PackageTopic)
-    );
+    const packageTopic = topics.find(isPackageTopic);
 
-    if (packageTopicIndex !== -1) {
-        const packageTopic = topics[packageTopicIndex] as PackageTopic;
+    if (packageTopic) {
         packageUrl = parsePackageUrl(repository, packageTopic);
 
-        topics.splice(packageTopicIndex, 1);
+        topics.splice(topics.indexOf(packageTopic), 1);
     }
 
     const description = parseDescription(repository.description);

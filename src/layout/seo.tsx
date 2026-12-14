@@ -9,7 +9,7 @@ interface SeoProps {
 }
 
 export function Seo({ name, description }: SeoProps) {
-    const route = ROUTES.find((route) => route.name === name);
+    const route = ROUTES.find(({ name: routeName }) => routeName === name);
     if (!route) throw new Error(`Route not found for ${name}`);
     const title = `NL // ${name}`;
     return (

@@ -11,7 +11,8 @@ export async function fetchGithubGraphQL<T>(query: string): Promise<T> {
     });
     if (!resp.ok)
         throw new Error(`GitHub GraphQL request failed: ${resp.status} ${await resp.text()}`);
-    return (await resp.json()) as T;
+    const data: T = await resp.json();
+    return data;
 }
 
 // copy of https://github.com/jane/gql-compress
