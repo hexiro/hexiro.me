@@ -19,7 +19,7 @@ export function ProjectCard({ project, className, showLastUpdated }: ProjectCard
     const { name, url, description, stars, packageUrl, languages, topics, updatedAt } = project;
 
     return (
-        <Card isHoverable isFocusable as="li" className={cn("w-full pr-4", className)}>
+        <Card isHoverable isFocusable as="li" className={cn("w-full", className)}>
             <div className="mb-1 flex h-10 flex-row items-center gap-x-2 leading-none">
                 <ExternalLinkOverlay
                     href={url}
@@ -35,7 +35,7 @@ export function ProjectCard({ project, className, showLastUpdated }: ProjectCard
                                 <StarsIcon />
                                 <p className="leading-none text-off-white">{stars}</p>
                             </div>
-                            <VerticalDivider className="h-2/3" />
+                            <VerticalDivider className="h-2/3 border-r-0" />
                         </>
                     ) : null}
                     <ul className="z-10 flex gap-x-1">
@@ -64,7 +64,7 @@ export function ProjectCard({ project, className, showLastUpdated }: ProjectCard
                     </ul>
                 </span>
             </div>
-            <div className="flex flex-col gap-y-4 pr-4">
+            <div className="flex flex-col gap-y-4">
                 <p className="line-clamp-3 min-h-18 text-pretty">
                     {description.map(({ value, type }, index) =>
                         type === "link" ? (

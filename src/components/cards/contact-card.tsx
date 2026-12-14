@@ -60,9 +60,7 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
             <div className="flex min-w-0 items-center gap-6">
                 <Icon className="size-10 shrink-0 transition-transform group-hover:rotate-6" />
                 <div className="flex flex-col overflow-hidden">
-                    <H3 className="text-base font-bold text-off-white lg:text-[1.375rem]">
-                        {name}
-                    </H3>
+                    <H3 className="text-base font-bold text-off-white lg:text-base">{name}</H3>
                     <WithExternalLinkOrButtonOverlay
                         href={link}
                         canCopy={canCopy}

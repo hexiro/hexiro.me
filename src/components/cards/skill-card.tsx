@@ -21,12 +21,9 @@ export default function SkillCard({ skill, className }: SocialCardProps) {
             isHoverable
             isFocusable
             as="li"
-            className={cn(
-                "flex w-full flex-row justify-between gap-x-1 px-[8%] md:px-8",
-                className
-            )}
+            className={cn("flex w-full flex-row justify-between gap-x-1 px-6 md:px-8", className)}
         >
-            <span className="flex h-full grow flex-row items-center gap-x-[8%]">
+            <span className="flex h-full grow flex-row items-center gap-x-6">
                 <Icon className="size-8 shrink-0 transition-transform group-hover:rotate-6 xs:size-10" />
                 <H4 className="truncate font-bold text-off-white">
                     <ExternalLinkOverlay href={link} aria-label={`open ${name}'s website`}>
