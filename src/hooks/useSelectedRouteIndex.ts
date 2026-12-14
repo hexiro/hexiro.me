@@ -1,15 +1,9 @@
-import { useMemo } from "react";
+import { useRouter } from "next/router";
 
 import { NAV_PATHS } from "@/commons/config";
 
-import usePathname from "@/hooks/usePathname";
-
 export default function useSelectedRouteIndex() {
-    const pathname = usePathname();
-    const selectedIndex = useMemo(
-        () => NAV_PATHS.findIndex((path) => path === pathname),
-        [pathname]
-    );
+    const { pathname } = useRouter();
 
-    return selectedIndex;
+    return NAV_PATHS.findIndex((path) => path === pathname);
 }
