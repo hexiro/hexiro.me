@@ -60,7 +60,7 @@ function NavRoutes() {
     const selectedIndex = useSelectedRouteIndex();
 
     return (
-        <nav className="flex h-full w-fit items-center gap-8 px-12 lg:h-auto lg:w-full lg:flex-col lg:items-start lg:gap-[0.6em] lg:p-6 lg:pr-0">
+        <nav className="flex h-full w-fit items-center gap-8 px-12 lg:h-auto lg:w-full lg:flex-col lg:items-start lg:gap-2.5 lg:p-6 lg:pr-0">
             {ROUTES.map((route, index) => (
                 <NavRoute key={route.name} route={route} isSelected={index === selectedIndex} />
             ))}
@@ -83,8 +83,8 @@ function NavRoute({ route, isSelected }: NavRouteProps) {
                 aria-label={`open ${name} page`}
                 className="group relative flex items-center gap-x-2 py-1 text-off-white uppercase focus-visible:outline-hidden lg:w-full"
             >
-                <Icon className="size-[1.35rem] shrink-0 stroke-current" />
-                <span className="relative overflow-hidden font-sans text-[1.35rem] font-bold transition-transform duration-fast ease-in-out group-hover:translate-x-1 group-focus-visible:translate-x-1.5 group-active:scale-95 after:absolute after:bottom-0 after:left-0 after:h-[0.1em] after:w-full after:translate-x-[calc(-100%-1px)] after:bg-off-white after:transition-all after:duration-300 after:will-change-transform group-focus-visible:after:translate-x-0 lg:group-hover:translate-x-1.5">
+                <Icon className="size-5 shrink-0 stroke-current" />
+                <span className="relative overflow-hidden font-sans text-base font-bold transition-transform duration-fast ease-in-out group-hover:translate-x-1 group-focus-visible:translate-x-1.5 group-active:scale-95 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:translate-x-[calc(-100%-1px)] after:bg-off-white after:transition-all after:duration-300 after:will-change-transform group-focus-visible:after:translate-x-0 lg:group-hover:translate-x-1.5">
                     {name}
                 </span>
             </Link>
@@ -101,7 +101,7 @@ function NavRouteSelectedIndicator({ isSelected }: NavRouteSelectedIndicatorProp
 
     return (
         <motion.div
-            className="absolute bottom-0 z-20 h-2 w-full rounded-t-[0.1875rem] bg-green lg:top-[-10%] lg:right-0 lg:h-[120%] lg:w-2 lg:rounded-l-[0.1875rem] lg:rounded-tr-none"
+            className="absolute bottom-0 z-20 h-2 w-full rounded-t-sm bg-green lg:top-[-10%] lg:right-0 lg:h-[120%] lg:w-2 lg:rounded-l-sm lg:rounded-tr-none"
             layoutId="selected-route-indicator"
         />
     );

@@ -53,7 +53,7 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
             isFocusable={isInteractive}
             className={cn(
                 "flex w-full items-center justify-between gap-2 px-6 md:px-8",
-                isSingle && "w-full xs:min-w-93.75",
+                isSingle && "w-full xs:min-w-96",
                 className
             )}
         >
