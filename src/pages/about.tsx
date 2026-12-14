@@ -80,13 +80,13 @@ function AboutSection({
     return (
         <div
             className={cn(
-                "flex flex-col items-center gap-x-[min(5%,96px)] gap-y-6 xl:flex-row xl:gap-x-[min(10%,192px)] xl:even:flex-row-reverse",
+                "flex flex-col items-center gap-x-[min(5%,6rem)] gap-y-6 xl:flex-row xl:gap-x-[min(10%,12rem)] xl:even:flex-row-reverse",
                 className
             )}
         >
             <div className="space-y-2 xl:basis-2/3">
                 <H3 className="text-subtitle">{heading}</H3>
-                <p className="w-full text-[18px] leading-relaxed font-bold text-pretty break-normal 2xl:text-base">
+                <p className="w-full text-[1.125rem] leading-relaxed font-bold text-pretty break-normal 2xl:text-base">
                     {text}
                 </p>
             </div>
@@ -101,7 +101,7 @@ function AboutImage({ src, alt, className, ...props }: ComponentProps<typeof Ima
             src={src}
             alt={alt}
             className={cn(
-                "w-full shrink-1 grow basis-0 rounded-md border-2 border-solid border-white/10 drop-shadow-md",
+                "w-full shrink grow basis-0 rounded-md border-2 border-solid border-white/10 drop-shadow-md",
                 className
             )}
             {...props}

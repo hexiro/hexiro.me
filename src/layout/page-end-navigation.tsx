@@ -20,7 +20,7 @@ export function PagePrevNavigation() {
             aria-label="go to the previous page"
             icon={ArrowUpIcon}
             className="mt-2 mb-8"
-            iconClassName="group-hover:-translate-y-[5px] group-focus-visible:-translate-y-[5px]"
+            iconClassName="group-hover:-translate-y-1.25 group-focus-visible:-translate-y-1.25"
         >
             Prev
         </PageEndNavigation>
@@ -37,7 +37,7 @@ export function PageNextNavigation() {
             aria-label="go to the next page"
             icon={ArrowDownIcon}
             className="mt-8 mb-2"
-            iconClassName="group-hover:translate-y-[5px] group-focus-visible:translate-y-[5px]"
+            iconClassName="group-hover:translate-y-1.25 group-focus-visible:translate-y-1.25"
         >
             Next
         </PageEndNavigation>
@@ -79,7 +79,7 @@ function PageEndNavigation({
         >
             <Icon
                 className={cn(
-                    "text-text transition-transform duration-[225ms] group-aria-disabled:translate-y-0",
+                    "text-text transition-transform duration-225 group-aria-disabled:translate-y-0",
                     iconClassName
                 )}
             />

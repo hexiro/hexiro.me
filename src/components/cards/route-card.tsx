@@ -16,13 +16,13 @@ export function RouteCard({ name, path, description, icon: Icon, className }: Ro
                 <Icon className="h-8 w-8 transition-transform group-hover:rotate-6" />
                 <LinkOverlay
                     href={path}
-                    className="font-sans text-[28px] leading-none font-extrabold text-off-white"
+                    className="font-sans text-[1.75rem] leading-none font-extrabold text-off-white"
                     aria-label="open local route"
                 >
                     {name}
                 </LinkOverlay>
             </div>
-            <p className="text-pretty after:inline-block group-hover:after:animate-ellipsis lg:min-h-[48px]">
+            <p className="text-pretty after:inline-block group-hover:after:animate-ellipsis lg:min-h-12">
                 {description}
             </p>
         </Card>

@@ -33,7 +33,7 @@ export function ExternalLink({
             className={cn(
                 "z-10 outline-hidden",
                 isFocusable && "rounded-xs ring-text/50 transition-all focus-visible:ring-2",
-                isHoverable && "transition-all hover:-translate-y-[2px]",
+                isHoverable && "transition-all hover:-translate-y-0.5",
                 className
             )}
             href={href}

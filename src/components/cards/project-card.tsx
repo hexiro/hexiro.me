@@ -24,14 +24,14 @@ export function ProjectCard({ project, className, showLastUpdated }: ProjectCard
                 <ExternalLinkOverlay
                     href={url}
                     aria-label={`open project, ${name}, on GitHub`}
-                    className="basis-2/3 truncate text-[18px] text-green lg:text-[20px]"
+                    className="basis-2/3 truncate text-[1.125rem] text-green lg:text-base"
                 >
                     {name}
                 </ExternalLinkOverlay>
                 <span className="flex h-full basis-1/3 flex-row items-center justify-end gap-x-3">
                     {stars > 0 ? (
                         <>
-                            <div className="flex flex-row items-center gap-x-[1px]">
+                            <div className="flex flex-row items-center gap-x-px">
                                 <StarsIcon />
                                 <p className="leading-none text-off-white">{stars}</p>
                             </div>
@@ -65,7 +65,7 @@ export function ProjectCard({ project, className, showLastUpdated }: ProjectCard
                 </span>
             </div>
             <div className="flex flex-col gap-y-4 pr-4">
-                <p className="line-clamp-3 min-h-[70px] text-pretty">
+                <p className="line-clamp-3 min-h-17.5 text-pretty">
                     {description.map(({ value, type }, index) =>
                         type === "link" ? (
                             <ExternalLink
@@ -84,7 +84,7 @@ export function ProjectCard({ project, className, showLastUpdated }: ProjectCard
                     )}
                 </p>
                 <div className="flex flex-col gap-y-2">
-                    <ul className="flex h-[26px] flex-row flex-wrap gap-x-2 overflow-hidden leading-none">
+                    <ul className="flex h-6.5 flex-row flex-wrap gap-x-2 overflow-hidden leading-none">
                         {languages.map((name) => (
                             <Topic key={name} isLanguage name={name} />
                         ))}

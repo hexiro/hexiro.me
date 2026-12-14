@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@custom-variant tall (@media (min-height: 768px));
-
 @theme {
     --color-*: initial;
     --color-black: #000;
@@ -36,8 +34,8 @@
 
     --leading-extra-tight: 1.1;
 
-    --breakpoint-xxs: 320px;
-    --breakpoint-xs: 480px;
+    --breakpoint-xxs: 20rem;
+    --breakpoint-xs: 30rem;
 
     --animate-ellipsis: ellipsis 2s linear infinite;
     --animate-full-ellipsis: full-ellipsis 3s linear infinite;
@@ -103,7 +101,7 @@
     }
 
     ::-webkit-scrollbar {
-        @apply h-[6px] w-[6px];
+        @apply h-1.5 w-1.5;
     }
 
     ::-webkit-scrollbar-track {

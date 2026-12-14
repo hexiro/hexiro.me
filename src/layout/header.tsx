@@ -25,7 +25,7 @@ const Header = () => {
             ref={ref}
             layout
             layoutRoot
-            className="fixed top-0 z-40 flex h-28 w-screen flex-row gap-y-[4.5rem] overflow-x-auto border-b-2 border-solid border-white/10 bg-background-secondary lg:h-screen lg:w-52 lg:flex-col lg:items-start lg:overflow-hidden lg:overflow-y-auto lg:border-0 lg:border-r-2 lg:border-b-0 lg:border-white/5"
+            className="fixed top-0 z-40 flex h-28 w-screen flex-row gap-y-18 overflow-x-auto border-b-2 border-solid border-white/10 bg-background-secondary lg:h-screen lg:w-52 lg:flex-col lg:items-start lg:overflow-hidden lg:overflow-y-auto lg:border-0 lg:border-r-2 lg:border-b-0 lg:border-white/5"
             onMouseDown={(e) => {
                 // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
                 if (!ref.current) return;
@@ -100,7 +100,7 @@ function NavRouteSelectedIndicator({ isSelected }: NavRouteSelectedIndicatorProp
 
     return (
         <motion.div
-            className="absolute bottom-0 z-20 h-2 w-full rounded-t-[3px] bg-green lg:top-[-10%] lg:right-0 lg:h-[120%] lg:w-2 lg:rounded-l-[3px] lg:rounded-tr-none"
+            className="absolute bottom-0 z-20 h-2 w-full rounded-t-[0.1875rem] bg-green lg:top-[-10%] lg:right-0 lg:h-[120%] lg:w-2 lg:rounded-l-[0.1875rem] lg:rounded-tr-none"
             layoutId="selected-route-indicator"
         />
     );

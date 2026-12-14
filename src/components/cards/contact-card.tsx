@@ -53,14 +53,16 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
             isFocusable={isInteractive}
             className={cn(
                 "flex w-full items-center justify-between gap-2 px-6 md:px-8",
-                isSingle && "w-full xs:min-w-[375px]",
+                isSingle && "w-full xs:min-w-93.75",
                 className
             )}
         >
             <div className="flex min-w-0 items-center gap-6">
                 <Icon className="h-10 w-10 shrink-0 transition-transform group-hover:rotate-6" />
                 <div className="flex flex-col overflow-hidden">
-                    <H3 className="text-[20px] font-bold text-off-white lg:text-[22px]">{name}</H3>
+                    <H3 className="text-base font-bold text-off-white lg:text-[1.375rem]">
+                        {name}
+                    </H3>
                     <WithExternalLinkOrButtonOverlay
                         href={link}
                         canCopy={canCopy}
@@ -78,7 +80,7 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
                         type="button"
                         aria-label="Copy to clipboard"
                         className={cn(
-                            "z-10 font-mono font-bold text-text outline-hidden transition-transform hover:-translate-y-[2px]",
+                            "z-10 font-mono font-bold text-text outline-hidden transition-transform hover:-translate-y-0.5",
                             isBoth && "rounded-xs ring-text/50 transition-all focus-visible:ring-2"
                         )}
                         onClick={() => void copyToClipboard()}
@@ -97,7 +99,7 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
                                 exit="exit"
                                 variants={ICON_SWITCH}
                                 transition={ICON_SWITCH_TRANSITION}
-                                className="transition-transform group-hover:-translate-y-[2px]"
+                                className="transition-transform group-hover:-translate-y-0.5"
                             >
                                 {copiedSuccess === null ? (
                                     <CopyIcon />
