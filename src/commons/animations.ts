@@ -2,7 +2,7 @@ import type { Variants, Transition } from "motion/react";
 
 // transitions
 
-export const PAGE_TRANSITION: Transition = {
+const PAGE_TRANSITION: Transition = {
     type: "spring",
     duration: 0.6,
     bounce: 0.15,
