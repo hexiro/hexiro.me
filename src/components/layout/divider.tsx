@@ -6,7 +6,7 @@ interface ClassNameProps {
     readonly className?: string;
 }
 
-export function HorizontalDivider({ className }: ClassNameProps) {
+function HorizontalDivider({ className }: ClassNameProps) {
     return <hr className={cn(commonStyles, "h-0", className)} />;
 }
 

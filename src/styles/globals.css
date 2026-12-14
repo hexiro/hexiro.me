@@ -84,11 +84,6 @@
     transition-duration: 300ms;
 }
 
-@utility duration-slow {
-    --tw-duration: 450ms;
-    transition-duration: 450ms;
-}
-
 @utility animation-delay-* {
     animation-delay: calc(--value(integer) * 1ms);
     animation-delay: --value([*]);

@@ -4,7 +4,7 @@ import { cn } from "cn";
 
 interface CardProps<T extends ElementType> {
     readonly as?: T;
-    readonly isHoverable?: boolean | "scale" | "translate-y";
+    readonly isHoverable?: boolean | "translate-y";
     readonly isFocusable?: boolean;
     readonly className?: string;
     readonly children?: ReactNode;
@@ -28,8 +28,7 @@ export function Card<T extends ElementType = "div">({
                 (isHoverable || isFocusable) &&
                     "transform-gpu transition-[translate,scale,box-shadow] duration-fast",
                 (isHoverable === true || isHoverable === "translate-y") && "hover:-translate-y-1",
-                (isHoverable === true || isHoverable === "scale") &&
-                    "hover:scale-102 active:scale-98",
+                isHoverable === true && "hover:scale-102 active:scale-98",
                 isFocusable &&
                     "ring-text/50 focus-visible:-translate-y-1 focus-visible:scale-102 focus-visible:ring-2 active:scale-98 has-focus-visible:-translate-y-1 has-focus-visible:scale-102 has-focus-visible:ring-2",
                 extraClassName

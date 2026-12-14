@@ -28,9 +28,7 @@ const Header = () => {
             layoutRoot
             className="fixed top-0 z-40 flex h-28 w-screen flex-row gap-y-18 overflow-x-auto border-b-2 border-solid border-white/10 bg-background-secondary lg:h-screen lg:w-52 lg:flex-col lg:items-start lg:overflow-hidden lg:overflow-y-auto lg:border-0 lg:border-r-2"
             onMouseDown={(e) => {
-                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-                if (!ref.current) return;
-                const { clientWidth, scrollWidth } = ref.current;
+                const { clientWidth, scrollWidth } = e.currentTarget;
                 const isScrollable = scrollWidth > clientWidth;
                 if (!isScrollable) return;
                 onMouseDown(e);
