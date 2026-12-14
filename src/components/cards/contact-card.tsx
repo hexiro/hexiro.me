@@ -74,40 +74,11 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
             </div>
             <div className="flex gap-2 self-start">
                 {canCopy ? (
-                    <button
-                        type="button"
-                        aria-label="Copy to clipboard"
-                        className={cn(
-                            "z-10 font-mono font-bold text-text outline-hidden transition-[translate,box-shadow] hover:-translate-y-0.5",
-                            isBoth && "rounded-xs ring-text/50 focus-visible:ring-2"
-                        )}
+                    <CopyButton
+                        copiedSuccess={copiedSuccess}
+                        isBoth={isBoth}
                         onClick={() => void copyToClipboard()}
-                    >
-                        <AnimatePresence initial={false} mode="wait">
-                            <motion.span
-                                key={
-                                    copiedSuccess === null
-                                        ? "copy"
-                                        : copiedSuccess
-                                          ? "success"
-                                          : "fail"
-                                }
-                                initial="hidden"
-                                animate="enter"
-                                exit="exit"
-                                variants={ICON_SWITCH}
-                                transition={ICON_SWITCH_TRANSITION}
-                            >
-                                {copiedSuccess === null ? (
-                                    <CopyIcon />
-                                ) : copiedSuccess ? (
-                                    <CheckIcon />
-                                ) : (
-                                    <XIcon className="text-red" />
-                                )}
-                            </motion.span>
-                        </AnimatePresence>
-                    </button>
+                    />
                 ) : null}
                 {link ? (
                     <ExternalLink
@@ -121,6 +92,47 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
                 ) : null}
             </div>
         </Card>
+    );
+}
+
+const COPY_ICONS = {
+    copy: <CopyIcon />,
+    success: <CheckIcon />,
+    fail: <XIcon className="text-red" />,
+};
+
+interface CopyButtonProps {
+    readonly copiedSuccess: boolean | null;
+    readonly isBoth: boolean;
+    readonly onClick: MouseEventHandler<HTMLButtonElement>;
+}
+
+function CopyButton({ copiedSuccess, isBoth, onClick }: CopyButtonProps) {
+    const status = copiedSuccess === null ? "copy" : copiedSuccess ? "success" : "fail";
+
+    return (
+        <button
+            type="button"
+            aria-label="Copy to clipboard"
+            className={cn(
+                "z-10 font-mono font-bold text-text outline-hidden transition-[translate,box-shadow] hover:-translate-y-0.5",
+                isBoth && "rounded-xs ring-text/50 focus-visible:ring-2"
+            )}
+            onClick={onClick}
+        >
+            <AnimatePresence initial={false} mode="wait">
+                <motion.span
+                    key={status}
+                    initial="hidden"
+                    animate="enter"
+                    exit="exit"
+                    variants={ICON_SWITCH}
+                    transition={ICON_SWITCH_TRANSITION}
+                >
+                    {COPY_ICONS[status]}
+                </motion.span>
+            </AnimatePresence>
+        </button>
     );
 }
 
