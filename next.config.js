@@ -40,6 +40,13 @@ module.exports = {
                 pathname: "/external/**",
                 port: "",
             },
+            // https://i.scdn.co/image/... (spotify album art)
+            {
+                protocol: "https",
+                hostname: "i.scdn.co",
+                pathname: "/image/**",
+                port: "",
+            },
         ],
     },
 };

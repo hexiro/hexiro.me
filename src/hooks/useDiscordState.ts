@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useSyncExternalStore } from "react";
 
 import { DISCORD_SNOWFLAKE, INITIAL_DISCORD_STATE } from "@/commons/config";
 
@@ -9,30 +9,18 @@ import type { Data as LanyardData } from "use-lanyard";
 import { useLanyardWS } from "use-lanyard";
 
 export default function useDiscordState(): DiscordPresenceState {
-    const [cachedState, setCachedState] = useState(() => parsePresence(INITIAL_DISCORD_STATE));
+    const cachedStateJson = useSyncExternalStore(
+        () => () => {},
+        () => window.sessionStorage.getItem("discord-state"),
+        () => null
+    );
+    const cachedState = useMemo(() => parseCachedState(cachedStateJson), [cachedStateJson]);
 
     // @ts-expect-error override initialData type
     const presence = useLanyardWS(DISCORD_SNOWFLAKE, { initialData: null }) as
         | LanyardData
         | undefined
         | null;
-
-    useLayoutEffect(() => {
-        const stateJson = window.sessionStorage.getItem("discord-state");
-        if (stateJson === null) return;
-
-        let parsedPresence: DiscordPresenceState;
-
-        try {
-            const state = JSON.parse(stateJson) as LanyardData;
-            parsedPresence = parsePresence(state);
-        } catch {
-            return;
-        }
-
-        // oxlint-disable-next-line react/set-state-in-effect
-        setCachedState(parsedPresence);
-    }, []);
 
     const livePresence = useMemo(
         () => (presence === null ? null : parsePresence(presence ?? INITIAL_DISCORD_STATE)),
@@ -45,4 +33,15 @@ export default function useDiscordState(): DiscordPresenceState {
     }, [presence]);
 
     return livePresence ?? cachedState;
+}
+
+function parseCachedState(stateJson: string | null): DiscordPresenceState {
+    if (stateJson === null) return parsePresence(INITIAL_DISCORD_STATE);
+
+    try {
+        const state: LanyardData = JSON.parse(stateJson);
+        return parsePresence(state);
+    } catch {
+        return parsePresence(INITIAL_DISCORD_STATE);
+    }
 }
