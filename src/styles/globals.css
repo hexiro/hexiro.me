@@ -101,7 +101,7 @@
     }
 
     ::-webkit-scrollbar {
-        @apply h-1.5 w-1.5;
+        @apply size-1.5;
     }
 
     ::-webkit-scrollbar-track {

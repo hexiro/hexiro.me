@@ -72,7 +72,7 @@ function PageEndNavigation({
             aria-label={ariaLabel}
             aria-disabled={disabled}
             className={cn(
-                "justify-left group flex items-center text-base text-text focus-visible:outline-hidden aria-disabled:cursor-not-allowed aria-disabled:line-through aria-disabled:opacity-50",
+                "group flex items-center text-base text-text focus-visible:outline-hidden aria-disabled:cursor-not-allowed aria-disabled:line-through aria-disabled:opacity-50",
                 className
             )}
             onClick={onClick}

@@ -27,8 +27,8 @@ export default function SkillCard({ skill, className }: SocialCardProps) {
             )}
         >
             <span className="flex h-full grow flex-row items-center gap-x-[8%]">
-                <Icon className="h-8 w-8 shrink-0 transition-transform group-hover:rotate-6 xs:h-10 xs:w-10" />
-                <H4 className="truncate text-base font-bold text-off-white">
+                <Icon className="size-8 shrink-0 transition-transform group-hover:rotate-6 xs:size-10" />
+                <H4 className="truncate font-bold text-off-white">
                     <ExternalLinkOverlay href={link} aria-label={`open ${name}'s website`}>
                         {name}
                     </ExternalLinkOverlay>
@@ -36,7 +36,7 @@ export default function SkillCard({ skill, className }: SocialCardProps) {
             </span>
             <span className="hidden h-full flex-row items-start gap-x-2 xxs:flex">
                 <ExternalLink isHoverable href={link} aria-label={`open ${name}'s website`}>
-                    <ExternalLinkIcon className="h-5 w-5 shrink-0 md:h-6 md:w-6" />
+                    <ExternalLinkIcon className="size-5 shrink-0 md:size-6" />
                 </ExternalLink>
             </span>
         </Card>

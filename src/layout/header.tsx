@@ -42,7 +42,7 @@ const Header = () => {
                     aria-label="go to home page"
                     className="group focus-visible:outline-hidden"
                 >
-                    <H1 className="text-xl drop-shadow-md transition-transform duration-fast ease-in-out group-hover:scale-110 group-focus-visible:scale-110 group-active:scale-95 sm:text-2xl lg:text-2xl">
+                    <H1 className="text-xl drop-shadow-md transition-transform duration-fast group-hover:scale-110 group-focus-visible:scale-110 group-active:scale-95 sm:text-2xl lg:text-2xl">
                         NL
                     </H1>
                 </Link>
@@ -84,7 +84,7 @@ function NavRoute({ route, isSelected }: NavRouteProps) {
                 className="group relative flex items-center gap-x-2 py-1 text-off-white uppercase focus-visible:outline-hidden lg:w-full"
             >
                 <Icon className="size-5 shrink-0 stroke-current" />
-                <span className="relative overflow-hidden font-sans text-base font-bold transition-transform duration-fast ease-in-out group-hover:translate-x-1 group-focus-visible:translate-x-1.5 group-active:scale-95 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:translate-x-[calc(-100%-1px)] after:bg-off-white after:transition-all after:duration-300 after:will-change-transform group-focus-visible:after:translate-x-0 lg:group-hover:translate-x-1.5">
+                <span className="relative overflow-hidden font-sans text-base font-bold transition-transform duration-fast group-hover:translate-x-1 group-focus-visible:translate-x-1.5 group-active:scale-95 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:translate-x-[calc(-100%-1px)] after:bg-off-white after:transition-transform after:duration-normal after:will-change-transform group-focus-visible:after:translate-x-0 lg:group-hover:translate-x-1.5">
                     {name}
                 </span>
             </Link>

@@ -71,7 +71,6 @@ export function ProjectCard({ project, className, showLastUpdated }: ProjectCard
                             <ExternalLink
                                 // oxlint-disable-next-line react/no-array-index-key
                                 key={index}
-                                isHoverable
                                 isFocusable
                                 href={value}
                                 aria-label="open external source"

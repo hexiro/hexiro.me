@@ -7,11 +7,11 @@ interface ClassNameProps {
 }
 
 export function HorizontalDivider({ className }: ClassNameProps) {
-    return <hr className={cn(commonStyles, "h-0 divide-y", className)} />;
+    return <hr className={cn(commonStyles, "h-0", className)} />;
 }
 
 export function VerticalDivider({ className }: ClassNameProps) {
-    return <hr className={cn(commonStyles, "w-0 divide-x", className)} />;
+    return <hr className={cn(commonStyles, "w-0", className)} />;
 }
 
 interface HorizontalDividerWithTextProps extends ClassNameProps {

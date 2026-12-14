@@ -13,7 +13,7 @@ export function RouteCard({ name, path, description, icon: Icon, className }: Ro
     return (
         <Card isHoverable isFocusable as="li" className={cn("group w-full", className)}>
             <div className="mb-3 flex flex-col gap-y-1">
-                <Icon className="h-8 w-8 transition-transform group-hover:rotate-6" />
+                <Icon className="size-8 transition-transform group-hover:rotate-6" />
                 <LinkOverlay
                     href={path}
                     className="font-sans text-[1.75rem] leading-none font-extrabold text-off-white"

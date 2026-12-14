@@ -59,5 +59,5 @@ export function H3({ className, ...rest }: GeneralHeadingProps) {
 }
 
 export function H4({ className, ...rest }: GeneralHeadingProps) {
-    return <Heading as="h4" className={cn("text-[1.125rem] lg:text-base", className)} {...rest} />;
+    return <Heading as="h4" className={cn("text-base", className)} {...rest} />;
 }
