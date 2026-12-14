@@ -38,7 +38,7 @@ export function TopicButton({
                 type="button"
                 className={cn(
                     COMMON_CLASS_NAMES,
-                    "uppercase ring-white/20 outline-hidden transition-[scale,box-shadow,background-color,border-color,color] duration-100 will-change-transform focus-visible:ring-2 active:scale-95",
+                    "uppercase ring-text/50 outline-hidden transition-[scale,box-shadow,background-color,border-color,color] duration-100 will-change-transform focus-visible:ring-2 active:scale-95",
                     isSelected && "border-black/40 bg-green text-black/75 ring-green/40",
                     className
                 )}

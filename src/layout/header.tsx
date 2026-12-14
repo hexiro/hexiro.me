@@ -26,7 +26,7 @@ const Header = () => {
             ref={ref}
             layout
             layoutRoot
-            className="fixed top-0 z-40 flex h-28 w-screen flex-row gap-y-18 overflow-x-auto border-b-2 border-solid border-white/10 bg-background-secondary lg:h-screen lg:w-52 lg:flex-col lg:items-start lg:overflow-hidden lg:overflow-y-auto lg:border-0 lg:border-r-2 lg:border-white/5"
+            className="fixed top-0 z-40 flex h-28 w-screen flex-row gap-y-18 overflow-x-auto border-b-2 border-solid border-white/10 bg-background-secondary lg:h-screen lg:w-52 lg:flex-col lg:items-start lg:overflow-hidden lg:overflow-y-auto lg:border-0 lg:border-r-2"
             onMouseDown={(e) => {
                 // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
                 if (!ref.current) return;
@@ -84,7 +84,7 @@ function NavRoute({ route, isSelected }: NavRouteProps) {
                 className="group relative flex items-center gap-x-2 py-1 text-off-white uppercase focus-visible:outline-hidden lg:w-full"
             >
                 <Icon className="size-5 shrink-0 stroke-current" />
-                <span className="relative overflow-hidden font-sans text-base font-bold transition-transform duration-fast group-hover:translate-x-1 group-focus-visible:translate-x-1.5 group-active:scale-95 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:translate-x-[calc(-100%-1px)] after:bg-off-white after:transition-transform after:duration-normal after:will-change-transform group-focus-visible:after:translate-x-0 lg:group-hover:translate-x-1.5">
+                <span className="relative overflow-hidden font-sans text-base font-bold transition-transform duration-fast group-hover:translate-x-1 group-focus-visible:translate-x-1 group-active:scale-95 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:translate-x-[calc(-100%-1px)] after:bg-off-white after:transition-transform after:duration-normal after:will-change-transform group-focus-visible:after:translate-x-0">
                     {name}
                 </span>
             </Link>

@@ -31,7 +31,7 @@ export function Card<T extends ElementType = "div">({
                 (isHoverable === true || isHoverable === "scale") &&
                     "hover:scale-102 active:scale-98",
                 isFocusable &&
-                    "ring-text/25 focus-visible:-translate-y-1 focus-visible:scale-102 focus-visible:ring-3 active:scale-98 has-focus-visible:-translate-y-1 has-focus-visible:scale-102 has-focus-visible:ring-3",
+                    "ring-text/50 focus-visible:-translate-y-1 focus-visible:scale-102 focus-visible:ring-2 active:scale-98 has-focus-visible:-translate-y-1 has-focus-visible:scale-102 has-focus-visible:ring-2",
                 extraClassName
             )}
         >

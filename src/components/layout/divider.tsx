@@ -22,7 +22,7 @@ export function HorizontalDividerWithText({ text, className }: HorizontalDivider
     return (
         <div className={cn("flex items-center", className)}>
             <HorizontalDivider className="grow" />
-            <span className="px-4 font-mono text-lg font-extrabold text-[#A9A898] uppercase">
+            <span className="px-4 font-mono text-lg font-extrabold text-text uppercase">
                 {text}
             </span>
             <HorizontalDivider className="grow" />
