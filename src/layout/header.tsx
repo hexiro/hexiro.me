@@ -25,7 +25,7 @@ const Header = () => {
             ref={ref}
             layout
             layoutRoot
-            className="fixed top-0 z-40 flex h-28 w-screen flex-row gap-y-18 overflow-x-auto border-b-2 border-solid border-white/10 bg-background-secondary lg:h-screen lg:w-52 lg:flex-col lg:items-start lg:overflow-hidden lg:overflow-y-auto lg:border-0 lg:border-r-2 lg:border-b-0 lg:border-white/5"
+            className="fixed top-0 z-40 flex h-28 w-screen flex-row gap-y-18 overflow-x-auto border-b-2 border-solid border-white/10 bg-background-secondary lg:h-screen lg:w-52 lg:flex-col lg:items-start lg:overflow-hidden lg:overflow-y-auto lg:border-0 lg:border-r-2 lg:border-white/5"
             onMouseDown={(e) => {
                 // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
                 if (!ref.current) return;
@@ -35,7 +35,7 @@ const Header = () => {
                 onMouseDown(e);
             }}
         >
-            <div className="flex items-center justify-start px-8 py-6 lg:w-full lg:items-start lg:justify-start lg:px-6 lg:pt-6 lg:pb-0">
+            <div className="flex items-center justify-start px-8 py-6 lg:w-full lg:items-start lg:px-6 lg:pt-6 lg:pb-0">
                 <Link
                     href="/"
                     aria-label="go to home page"
