@@ -25,7 +25,7 @@ export function ContactCard({ social, className, isSingle }: ContactCardProps) {
     const [copiedSuccess, setCopiedSuccess] = useState<boolean | null>(null);
     const [copiedTimeout, setCopiedTimeout] = useState<NodeJS.Timeout | null>(null);
 
-    const isInteractive = Boolean(link ?? canCopy);
+    const isInteractive = Boolean(link || canCopy);
     const isBoth = Boolean(link && canCopy);
 
     const copyToClipboard = async () => {
