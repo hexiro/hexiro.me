@@ -1,18 +1,18 @@
 import type { GetStaticProps } from "next";
 import { useState } from "react";
 
-import { H1, H2 } from "@/components/ui/Headings";
-import { TopicButton } from "@/components/ui/Topics";
+import { H1, H2 } from "@/components/ui/headings";
+import { TopicButton } from "@/components/ui/topics";
 
-import ButtonCard from "@/components/cards/ButtonCard";
-import { ProjectCard } from "@/components/cards/ProjectCard";
+import ButtonCard from "@/components/cards/button-card";
+import { ProjectCard } from "@/components/cards/project-card";
 
 import type { IProject } from "@/data/projects";
 import { fetchProjects } from "@/data/projects";
 
-import { Seo } from "@/layout/Seo";
+import { Seo } from "@/layout/seo";
 
-import { twMerge } from "tailwind-merge";
+import { cn } from "cn";
 
 interface ProjectsPageProps {
     readonly projects: IProject[];
@@ -45,14 +45,11 @@ interface ProjectsSectionProps {
     readonly projects: IProject[];
 }
 
-enum ProjectSortMethod {
-    Pinned,
-    Date,
-    Popularity,
-}
+const SORT_METHODS = ["Pinned", "Date", "Popularity"] as const;
+type SortMethod = (typeof SORT_METHODS)[number];
 
 function ProjectsSection({ projects: initialProjects }: ProjectsSectionProps) {
-    const [sortMethod, setSortMethod] = useState<ProjectSortMethod>(ProjectSortMethod.Pinned);
+    const [sortMethod, setSortMethod] = useState<SortMethod>("Pinned");
     const [showAll, setShowAll] = useState<boolean>(false);
 
     const filter = (projects: IProject[]) => {
@@ -64,7 +61,7 @@ function ProjectsSection({ projects: initialProjects }: ProjectsSectionProps) {
         let sortFunction: (a: IProject, b: IProject) => number;
 
         switch (sortMethod) {
-            case ProjectSortMethod.Pinned:
+            case "Pinned":
                 sortFunction = (a, b) => {
                     if (a.pinnedIndex !== null && b.pinnedIndex !== null)
                         return a.pinnedIndex - b.pinnedIndex;
@@ -74,15 +71,16 @@ function ProjectsSection({ projects: initialProjects }: ProjectsSectionProps) {
                 };
 
                 break;
-            case ProjectSortMethod.Date:
+            case "Date":
                 sortFunction = (a, b) =>
                     new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
                 break;
-            case ProjectSortMethod.Popularity:
+            case "Popularity":
                 sortFunction = (a, b) => b.stars - a.stars;
                 break;
         }
 
+        // oxlint-disable-next-line unicorn/no-array-sort
         return projects.sort(sortFunction);
     };
 
@@ -93,27 +91,22 @@ function ProjectsSection({ projects: initialProjects }: ProjectsSectionProps) {
     return (
         <>
             <div className="mb-6 flex flex-col items-end justify-center gap-3 sm:flex-row sm:items-center sm:justify-end">
-                <span className="font-mono font-extrabold uppercase leading-none text-text">
+                <span className="font-mono leading-none font-extrabold text-text uppercase">
                     Sort:{" "}
                 </span>
                 <ul className="flex flex-row gap-x-2">
-                    {Object.entries(ProjectSortMethod)
-                        .filter(
-                            (entry): entry is [string, ProjectSortMethod] =>
-                                typeof entry[1] === "number" && !isNaN(entry[1])
-                        )
-                        .map(([key, value]) => (
-                            <TopicButton
-                                key={key}
-                                name={key}
-                                isSelected={sortMethod === value}
-                                onClick={() => setSortMethod(value)}
-                            />
-                        ))}
+                    {SORT_METHODS.map((method) => (
+                        <TopicButton
+                            key={method}
+                            name={method}
+                            isSelected={sortMethod === method}
+                            onClick={() => setSortMethod(method)}
+                        />
+                    ))}
                 </ul>
             </div>
             <ul
-                className={twMerge(
+                className={cn(
                     "mb-7 grid auto-cols-fr gap-6 md:grid-cols-2",
                     showAll && "xl:grid-cols-3"
                 )}
@@ -122,7 +115,7 @@ function ProjectsSection({ projects: initialProjects }: ProjectsSectionProps) {
                     <ProjectCard
                         key={project.name}
                         project={project}
-                        showLastUpdated={sortMethod === ProjectSortMethod.Date}
+                        showLastUpdated={sortMethod === "Date"}
                     />
                 ))}
             </ul>

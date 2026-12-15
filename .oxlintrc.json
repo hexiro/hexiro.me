@@ -1,0 +1,78 @@
+{
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "plugins": ["typescript", "react", "nextjs", "import", "unicorn", "jsx-a11y", "oxc"],
+    "categories": {
+        "correctness": "error",
+        "suspicious": "warn",
+        "perf": "warn"
+    },
+    "options": {
+        "typeAware": true
+    },
+    "env": {
+        "browser": true,
+        "node": true
+    },
+    "ignorePatterns": [".next/**", "out/**", "build/**", "next-env.d.ts", "*.config.{js,mjs}"],
+    "rules": {
+        "react/react-in-jsx-scope": "off",
+        "no-restricted-imports": [
+            "error",
+            {
+                "patterns": [
+                    {
+                        "group": ["./*", "../*"],
+                        "message": "Use the @/ alias instead of relative imports."
+                    }
+                ]
+            }
+        ],
+        "react/forbid-elements": [
+            "error",
+            {
+                "forbid": [
+                    {
+                        "element": "h1",
+                        "message": "Use the heading components from @/components/ui/headings"
+                    },
+                    {
+                        "element": "h2",
+                        "message": "Use the heading components from @/components/ui/headings"
+                    },
+                    {
+                        "element": "h3",
+                        "message": "Use the heading components from @/components/ui/headings"
+                    },
+                    {
+                        "element": "h4",
+                        "message": "Use the heading components from @/components/ui/headings"
+                    },
+                    {
+                        "element": "h5",
+                        "message": "Use the heading components from @/components/ui/headings"
+                    },
+                    {
+                        "element": "h6",
+                        "message": "Use the heading components from @/components/ui/headings"
+                    }
+                ]
+            }
+        ],
+        "typescript/consistent-type-imports": [
+            "error",
+            {
+                "prefer": "type-imports"
+            }
+        ],
+        "typescript/no-unnecessary-condition": "error",
+        "import/no-unassigned-import": ["warn", { "allow": ["**/*.css"] }]
+    },
+    "overrides": [
+        {
+            "files": ["src/components/ui/headings.tsx"],
+            "rules": {
+                "react/forbid-elements": "off"
+            }
+        }
+    ]
+}

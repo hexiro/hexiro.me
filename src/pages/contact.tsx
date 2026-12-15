@@ -1,10 +1,10 @@
 import { SOCIALS } from "@/commons/config";
 
-import { H1, H2 } from "@/components/ui/Headings";
+import { H1, H2 } from "@/components/ui/headings";
 
-import { ContactCard } from "@/components/cards/ContactCard";
+import { ContactCard } from "@/components/cards/contact-card";
 
-import { Seo } from "@/layout/Seo";
+import { Seo } from "@/layout/seo";
 
 const NAME = "Contact";
 const DESCRIPTION = "Connect w/ me through another medium.";

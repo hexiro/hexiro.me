@@ -1,17 +1,20 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useSyncExternalStore } from "react";
 
 import { DISCORD_SNOWFLAKE, INITIAL_DISCORD_STATE } from "@/commons/config";
 
 import type { DiscordPresenceState } from "@/data/discord";
 import { parsePresence } from "@/data/discord";
 
-import useIsomorphicLayoutEffect from "@/hooks/useIsomorphicLayoutEffect";
-
 import type { Data as LanyardData } from "use-lanyard";
 import { useLanyardWS } from "use-lanyard";
 
 export default function useDiscordState(): DiscordPresenceState {
-    const [discordState, setDiscordState] = useState(parsePresence(INITIAL_DISCORD_STATE));
+    const cachedStateJson = useSyncExternalStore(
+        () => () => {},
+        () => window.sessionStorage.getItem("discord-state"),
+        () => null
+    );
+    const cachedState = useMemo(() => parseCachedState(cachedStateJson), [cachedStateJson]);
 
     // @ts-expect-error override initialData type
     const presence = useLanyardWS(DISCORD_SNOWFLAKE, { initialData: null }) as
@@ -19,34 +22,26 @@ export default function useDiscordState(): DiscordPresenceState {
         | undefined
         | null;
 
-    useIsomorphicLayoutEffect(() => {
-        if (typeof window === "undefined") return;
-
-        const stateJson = window.sessionStorage.getItem("discord-state");
-        if (stateJson === null) return;
-
-        let parsedPresence: DiscordPresenceState;
-
-        try {
-            const state = JSON.parse(stateJson) as LanyardData;
-            parsedPresence = parsePresence(state);
-        } catch {
-            return;
-        }
-
-        setDiscordState(parsedPresence);
-    }, []);
+    const livePresence = useMemo(
+        () => (presence === null ? null : parsePresence(presence ?? INITIAL_DISCORD_STATE)),
+        [presence]
+    );
 
     useEffect(() => {
-        let parsedPresence: DiscordPresenceState;
-
         if (presence === null) return;
-        if (presence === undefined) parsedPresence = parsePresence(INITIAL_DISCORD_STATE);
-        else parsedPresence = parsePresence(presence);
-
-        setDiscordState(parsedPresence);
         window.sessionStorage.setItem("discord-state", JSON.stringify(presence));
     }, [presence]);
 
-    return discordState;
+    return livePresence ?? cachedState;
+}
+
+function parseCachedState(stateJson: string | null): DiscordPresenceState {
+    if (stateJson === null) return parsePresence(INITIAL_DISCORD_STATE);
+
+    try {
+        const state: LanyardData = JSON.parse(stateJson);
+        return parsePresence(state);
+    } catch {
+        return parsePresence(INITIAL_DISCORD_STATE);
+    }
 }

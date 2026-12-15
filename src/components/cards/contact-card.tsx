@@ -1,0 +1,172 @@
+import type { MouseEventHandler, ReactNode } from "react";
+import { useState } from "react";
+
+import { ICON_SWITCH, ICON_SWITCH_TRANSITION } from "@/commons/animations";
+import type { ISocial } from "@/commons/config";
+
+import { ButtonOverlay, ExternalLinkOverlay } from "@/components/layout/overlay";
+import { Card } from "@/components/ui/cards";
+import { H3 } from "@/components/ui/headings";
+import { CheckIcon, CopyIcon, ExternalLinkIcon, XIcon } from "@/components/ui/icons";
+import { ExternalLink } from "@/components/ui/links";
+
+import { cn } from "cn";
+import copy from "copy-to-clipboard";
+import { AnimatePresence, motion } from "motion/react";
+
+interface ContactCardProps {
+    readonly social: ISocial;
+    readonly className?: string;
+    readonly isSingle?: boolean;
+}
+
+export function ContactCard({ social, className, isSingle }: ContactCardProps) {
+    const { name, value, link, icon: Icon, canCopy } = social;
+    const [copiedSuccess, setCopiedSuccess] = useState<boolean | null>(null);
+    const [copiedTimeout, setCopiedTimeout] = useState<NodeJS.Timeout | null>(null);
+
+    const isInteractive = Boolean(link || canCopy);
+    const isBoth = Boolean(link && canCopy);
+
+    const copyToClipboard = async () => {
+        if (copiedTimeout) clearTimeout(copiedTimeout);
+
+        try {
+            setCopiedSuccess(await copy(value));
+        } catch {
+            setCopiedSuccess(false);
+        } finally {
+            const clear = () => {
+                setCopiedSuccess(null);
+                setCopiedTimeout(null);
+            };
+
+            const timeout = setTimeout(clear, 3000);
+            setCopiedTimeout(timeout);
+        }
+    };
+
+    return (
+        <Card
+            as="li"
+            isHoverable={isInteractive}
+            isFocusable={isInteractive}
+            className={cn(
+                "flex w-full items-center justify-between gap-2 px-6 md:px-8",
+                isSingle && "xs:min-w-96",
+                className
+            )}
+        >
+            <div className="flex min-w-0 items-center gap-6">
+                <Icon className="size-10 shrink-0 transition-transform group-hover:rotate-6" />
+                <div className="flex flex-col overflow-hidden">
+                    <H3 className="text-base font-bold text-off-white lg:text-base">{name}</H3>
+                    <WithExternalLinkOrButtonOverlay
+                        href={link}
+                        canCopy={canCopy}
+                        aria-label={link ? `open ${name}'s website` : `copy ${name} to clipboard`}
+                        className="truncate text-left font-mono font-bold text-text normal-case"
+                        onClick={() => void copyToClipboard()}
+                    >
+                        {value}
+                    </WithExternalLinkOrButtonOverlay>
+                </div>
+            </div>
+            <div className="flex gap-2 self-start">
+                {canCopy ? (
+                    <CopyButton
+                        copiedSuccess={copiedSuccess}
+                        isBoth={isBoth}
+                        onClick={() => void copyToClipboard()}
+                    />
+                ) : null}
+                {link ? (
+                    <ExternalLink
+                        isHoverable
+                        isFocusable={isBoth}
+                        href={link}
+                        aria-label={`open ${name} link`}
+                    >
+                        <ExternalLinkIcon />
+                    </ExternalLink>
+                ) : null}
+            </div>
+        </Card>
+    );
+}
+
+const COPY_ICONS = {
+    copy: <CopyIcon />,
+    success: <CheckIcon />,
+    fail: <XIcon className="text-red" />,
+};
+
+interface CopyButtonProps {
+    readonly copiedSuccess: boolean | null;
+    readonly isBoth: boolean;
+    readonly onClick: MouseEventHandler<HTMLButtonElement>;
+}
+
+function CopyButton({ copiedSuccess, isBoth, onClick }: CopyButtonProps) {
+    const status = copiedSuccess === null ? "copy" : copiedSuccess ? "success" : "fail";
+
+    return (
+        <button
+            type="button"
+            aria-label="Copy to clipboard"
+            className={cn(
+                "z-10 font-mono font-bold text-text outline-hidden transition-[translate,box-shadow] hover:-translate-y-0.5",
+                isBoth && "rounded-xs ring-text/50 focus-visible:ring-2"
+            )}
+            onClick={onClick}
+        >
+            <AnimatePresence initial={false} mode="wait">
+                <motion.span
+                    key={status}
+                    initial="hidden"
+                    animate="enter"
+                    exit="exit"
+                    variants={ICON_SWITCH}
+                    transition={ICON_SWITCH_TRANSITION}
+                >
+                    {COPY_ICONS[status]}
+                </motion.span>
+            </AnimatePresence>
+        </button>
+    );
+}
+
+interface WithExternalLinkOverlayProps {
+    readonly href: string | undefined;
+    readonly canCopy?: boolean;
+    readonly onClick?: MouseEventHandler<HTMLButtonElement>;
+    readonly "aria-label": string;
+    readonly children: ReactNode;
+    readonly className?: string;
+}
+
+const WithExternalLinkOrButtonOverlay = ({
+    href,
+    canCopy,
+    children,
+    className,
+    onClick,
+    ...props
+}: WithExternalLinkOverlayProps) => {
+    if (href) {
+        return (
+            <ExternalLinkOverlay href={href} className={className} {...props}>
+                {children}
+            </ExternalLinkOverlay>
+        );
+    }
+    if (canCopy && onClick) {
+        return (
+            <ButtonOverlay className={className} onClick={onClick} {...props}>
+                {children}
+            </ButtonOverlay>
+        );
+    }
+
+    return <span className={className}>{children}</span>;
+};

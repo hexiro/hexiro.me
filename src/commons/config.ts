@@ -1,4 +1,4 @@
-import type { IconType } from "@/components/ui/Icons";
+import type { IconType } from "@/components/ui/icons";
 import {
     HomeIcon,
     AboutIcon,
@@ -48,18 +48,18 @@ import {
     GoIcon,
     CSharpIcon,
     JavaIcon,
-} from "@/components/ui/Icons";
+} from "@/components/ui/icons";
 
 import type { Data as LanyardData } from "use-lanyard";
 
 // public
+export const SITE_URL = "https://hexiro.me";
 export const GITHUB = "hexiro";
 export const TWITTER = "hexiiro";
 export const DISCORD = "nathlod";
 export const EMAIL = "contact@hexiro.me";
 export const DISCORD_SNOWFLAKE = "291632819006865408";
 export const LINKED_IN = "nathan-lodge";
-export const WAKATIME = "hexiro";
 
 export const EMAIL_LINK = `mailto:${EMAIL}` as const;
 export const GITHUB_LINK = `https://github.com/${GITHUB}` as const;
@@ -81,7 +81,7 @@ export const INITIAL_DISCORD_STATE = {
         discriminator: "0",
         bot: false,
         avatar_decoration_data: null,
-        avatar: "913109c934f25b926c9942521bc4442a",
+        avatar: "cd2a53da9eb5d800e48f712506e83318",
     },
     spotify: null,
     listening_to_spotify: false,
@@ -462,5 +462,6 @@ export const SOCIALS_MAP = SOCIALS.reduce<Record<ISocialName, ISocial>>(
         acc[social.name] = social;
         return acc;
     },
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     {} as Record<ISocialName, ISocial>
 );

@@ -30,8 +30,7 @@ type JsonType = {
 };
 
 export async function fetchProjects(): Promise<IProject[]> {
-    const resp = await fetchGithubGraphQL(PROJECTS_QUERY);
-    const json = (await resp.json()) as JsonType;
+    const json = await fetchGithubGraphQL<JsonType>(PROJECTS_QUERY);
 
     const {
         pinnedItems: { nodes: pinnedItems },
@@ -45,6 +44,10 @@ export async function fetchProjects(): Promise<IProject[]> {
 // topics that indicate a project is a package
 const packageTopics = ["npm", "pypi"] as const;
 type PackageTopic = (typeof packageTopics)[number];
+
+function isPackageTopic(topic: string): topic is PackageTopic {
+    return (packageTopics as readonly string[]).includes(topic);
+}
 
 function parsePackageUrl(repository: RepositoryData, packageTopic: PackageTopic): string | null {
     switch (packageTopic) {
@@ -60,30 +63,30 @@ function parsePackageUrl(repository: RepositoryData, packageTopic: PackageTopic)
 const URL_REGEX =
     /https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_+.~#?&/=]*)/gm;
 
-function parseDescription(description: string): IExtractedSection[] {
-    const isPublicUrl = (match: RegExpMatchArray): boolean => {
-        let url: URL;
-        try {
-            url = new URL(match[0]);
-        } catch (e: unknown) {
-            // not valid url -- bad
-            return false;
-        }
+function isPublicUrl(match: RegExpMatchArray): boolean {
+    let url: URL;
+    try {
+        url = new URL(match[0]);
+    } catch {
+        // not valid url -- bad
+        return false;
+    }
 
-        let ip: ReturnType<typeof ipaddr.process>;
-        try {
-            ip = ipaddr.process(url.hostname);
-        } catch (e: unknown) {
-            // not ip -- good
-            return true;
-        }
-
-        if (ip.kind() === "ipv6") return false;
-        if (ip.range() === "private") return false;
-
+    let ip: ReturnType<typeof ipaddr.process>;
+    try {
+        ip = ipaddr.process(url.hostname);
+    } catch {
+        // not ip -- good
         return true;
-    };
+    }
 
+    if (ip.kind() === "ipv6") return false;
+    if (ip.range() === "private") return false;
+
+    return true;
+}
+
+function parseDescription(description: string): IExtractedSection[] {
     let linkMatches: RegExpMatchArray[];
     linkMatches = Array.from(description.matchAll(URL_REGEX));
     linkMatches = linkMatches.filter(isPublicUrl);
@@ -104,6 +107,9 @@ function parseDescription(description: string): IExtractedSection[] {
 
         start = index + link.length;
     }
+
+    if (start < description.length)
+        sections.push({ value: description.slice(start), type: "text" });
 
     return sections;
 }
@@ -128,11 +134,12 @@ function parseProjects(repositories: RepositoryData[], pinnedItems: PinnedItemDa
 }
 
 function parseProject(repository: RepositoryData, pinnedItems: PinnedItemData[]): IProject | null {
+    if (repository.description === null) return null;
+
     const { totalSize } = repository.languages;
 
     // each language has to be at least 10% of the total size of the repository
     const languages = repository.languages.edges
-        .sort((a, b) => b.size - a.size)
         .filter(({ size }) => size / totalSize >= 0.1)
         .map(({ node }) => node.name.toLowerCase())
         .slice(0, 3);
@@ -143,18 +150,13 @@ function parseProject(repository: RepositoryData, pinnedItems: PinnedItemData[])
 
     let packageUrl: string | null = null;
 
-    const packageTopicIndex = topics.findIndex((topic) =>
-        packageTopics.includes(topic as PackageTopic)
-    );
+    const packageTopic = topics.find(isPackageTopic);
 
-    if (packageTopicIndex !== -1) {
-        const packageTopic = topics[packageTopicIndex] as PackageTopic;
+    if (packageTopic) {
         packageUrl = parsePackageUrl(repository, packageTopic);
 
-        topics.splice(packageTopicIndex, 1);
+        topics.splice(topics.indexOf(packageTopic), 1);
     }
-
-    if (repository.description === null) return null;
 
     const description = parseDescription(repository.description);
     const pinnedIndex = parsePinnedIndex(repository, pinnedItems);

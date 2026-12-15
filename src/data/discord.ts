@@ -1,10 +1,8 @@
-import { DISCORD_SNOWFLAKE } from "@/commons/config";
-
 import type { Data as LanyardData, Activity as LanyardActivity, DiscordUser } from "use-lanyard";
 
 export interface DiscordPresenceState {
     user: DiscordUserState;
-    ide: DiscordPresenceIDEState | null;
+    activity: DiscordPresenceActivityState | null;
 }
 
 type DiscordUserStatus = "online" | "offline";
@@ -12,17 +10,34 @@ type DiscordUserStatus = "online" | "offline";
 interface DiscordUserState {
     displayName: string;
     username: string;
-    avatar: string;
-    alt: string;
     status: DiscordUserStatus;
 }
 
+export type DiscordPresenceActivityState = DiscordPresenceIDEState | DiscordPresenceSpotifyState;
+
 interface DiscordPresenceIDEState {
+    kind: "ide";
     name: string;
-    lines: DiscordPresenceLine[];
-    images: {
-        large: DiscordPresenceImage;
-        small: DiscordPresenceImage;
+    file: DiscordPresenceFile | null;
+    workspace: string;
+    image: DiscordPresenceImage;
+    startedAt: number | null;
+}
+
+interface DiscordPresenceFile {
+    name: string;
+    extension: string | null;
+}
+
+interface DiscordPresenceSpotifyState {
+    kind: "spotify";
+    song: string;
+    artists: string;
+    albumArt: DiscordPresenceImage | null;
+    url: string | null;
+    timestamps: {
+        start: number;
+        end: number;
     };
 }
 
@@ -31,34 +46,42 @@ interface DiscordPresenceImage {
     alt: string;
 }
 
-type DiscordPresenceLine = DiscordPresenceLineChunk[];
+export const parsePresence = (data: LanyardData): DiscordPresenceState => ({
+    user: parseDiscordUser(data.discord_user, data.discord_status),
+    activity: parseIde(data.activities) ?? parseSpotify(data.spotify),
+});
 
-interface DiscordPresenceLineChunk {
-    text: string;
-    highlighted: boolean;
-}
-
-export const parsePresence = (data: LanyardData): DiscordPresenceState => {
-    const userState = parseDiscordUser(data.discord_user, data.discord_status);
-    let ideState: DiscordPresenceIDEState | null = null;
-
-    for (const activity of data.activities) {
-        ideState = parseActivity(activity);
-        if (ideState) break;
+function parseIde(activities: LanyardActivity[]): DiscordPresenceIDEState | null {
+    for (const activity of activities) {
+        const ide = parseIdeActivity(activity);
+        if (ide) return ide;
     }
 
+    return null;
+}
+
+function parseSpotify(spotify: LanyardData["spotify"]): DiscordPresenceSpotifyState | null {
+    if (!spotify) return null;
+
     return {
-        user: userState,
-        ide: ideState,
+        kind: "spotify",
+        song: spotify.song,
+        artists: spotify.artist.replaceAll(";", ","),
+        albumArt: spotify.album_art_url
+            ? { src: spotify.album_art_url, alt: `${spotify.album} album art` }
+            : null,
+        url: spotify.track_id ? `https://open.spotify.com/track/${spotify.track_id}` : null,
+        timestamps: {
+            start: spotify.timestamps.start,
+            end: spotify.timestamps.end,
+        },
     };
-};
+}
 
 function parseDiscordUser(
     user: DiscordUser,
     status: LanyardData["discord_status"]
 ): DiscordUserState {
-    const avatar = parseAvatar(user, 80);
-
     if (status === "dnd") status = "online";
     if (status === "idle") status = "offline";
 
@@ -66,81 +89,59 @@ function parseDiscordUser(
         displayName: user.global_name ?? user.username,
         username: user.username,
         status,
-        avatar: avatar.src,
-        alt: avatar.alt,
     };
 }
 
-function parseAvatar(discordUser: DiscordUser, size: number): DiscordPresenceImage {
-    size = Math.round(size);
-    let src: string;
-    let alt: string;
-
-    if (discordUser.avatar) {
-        src = `https://cdn.discordapp.com/avatars/${DISCORD_SNOWFLAKE}/${discordUser.avatar}.webp?size=${size}`;
-        alt = `${discordUser.username}'s Discord Avatar`;
-    } else {
-        let avatarNum: number;
-        if (discordUser.discriminator !== "0") {
-            avatarNum = Number(discordUser.discriminator) % 5;
-        } else {
-            avatarNum = 1;
-        }
-
-        src = `https://cdn.discordapp.com/embed/avatars/${avatarNum}.png?size=${size}`;
-        alt = `Default Discord Avatar #${avatarNum}`;
-    }
-
-    return { src, alt };
-}
-
-function parseActivity(activity: LanyardActivity): DiscordPresenceIDEState | null {
+function parseIdeActivity(activity: LanyardActivity): DiscordPresenceIDEState | null {
     if (activity.type !== 0) return null;
 
     const { assets, application_id } = activity;
     if (!assets || !application_id) return null;
-    if (!assets.large_image || !assets.small_image) return null;
+    if (!assets.large_image) return null;
     if (!activity.details && !activity.state) return null;
 
-    const large = parseImage(application_id, assets.large_image, assets.large_text, "large");
-    const small = parseImage(application_id, assets.small_image, assets.small_text, "small");
-
-    const lines: DiscordPresenceLine[] = [];
-    if (activity.details) lines.push(parseLine(activity.details));
-    if (activity.state) lines.push(parseLine(activity.state));
-
     return {
+        kind: "ide",
         name: activity.name,
-        images: { large, small },
-        lines,
+        file: parseFile(activity.details),
+        workspace: parseWorkspace(activity.state) ?? activity.name,
+        image: parseImage(application_id, assets.large_image, assets.large_text),
+        startedAt: activity.timestamps?.start ?? null,
     };
 }
 
-function parseLine(text: string): DiscordPresenceLine {
-    const highlightSplit = text.split("`");
-    const chunks: DiscordPresenceLineChunk[] = [];
+function parseFile(details: string | undefined): DiscordPresenceFile | null {
+    if (!details) return null;
 
-    for (const [i, chunk] of highlightSplit.entries()) {
-        const highlighted = i % 2 === 1;
-        chunks.push({ text: chunk, highlighted });
-    }
+    const [, file] = details.split("`");
+    if (!file) return null;
 
-    return chunks;
+    const extensionIndex = file.lastIndexOf(".");
+    if (extensionIndex <= 0) return { name: file, extension: null };
+
+    return {
+        name: file.slice(0, extensionIndex),
+        extension: file.slice(extensionIndex),
+    };
+}
+
+function parseWorkspace(state: string | undefined): string | null {
+    if (!state) return null;
+
+    const [, highlighted] = state.split("`");
+    if (highlighted) return highlighted;
+
+    return state.replace(/^(workspace:|in)\s+/i, "").trim() || null;
 }
 
 function parseImage(
     applicationId: string,
     assetId: string,
-    text: string | undefined,
-    type: "large" | "small"
+    text: string | undefined
 ): DiscordPresenceImage {
-    let alt = text;
-
-    alt ||= `${type.charAt(0).toUpperCase()}${type.substring(1)} Rich Presence image`;
-
     return {
         src: buildAsset(applicationId, assetId),
-        alt,
+        alt: text || "Large Rich Presence image",
     };
 }
 

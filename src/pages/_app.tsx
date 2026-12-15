@@ -1,12 +1,12 @@
 import type { AppProps } from "next/app";
 import { Golos_Text as GolosText, Noto_Sans_Mono as NotoSansMono } from "next/font/google";
 
-import Content from "@/layout/Content";
-import Header from "@/layout/Header";
-import Meta from "@/layout/Meta";
-import Page from "@/layout/Page";
-import { PageNextNavigation, PagePrevNavigation } from "@/layout/PageEndNavigation";
-import PageTransition from "@/layout/PageTransition";
+import Content from "@/layout/content";
+import Header from "@/layout/header";
+import Meta from "@/layout/meta";
+import Page from "@/layout/page";
+import { PageNextNavigation, PagePrevNavigation } from "@/layout/page-end-navigation";
+import PageTransition from "@/layout/page-transition";
 import "@/styles/globals.css";
 
 const sansFont = GolosText({
@@ -15,7 +15,7 @@ const sansFont = GolosText({
     display: "swap",
     preload: true,
     subsets: ["latin"],
-    variable: "--font-sans",
+    variable: "--font-golos-text",
 });
 
 const monospaceFont = NotoSansMono({
@@ -24,13 +24,13 @@ const monospaceFont = NotoSansMono({
     display: "swap",
     preload: true,
     subsets: ["latin"],
-    variable: "--font-mono",
+    variable: "--font-noto-sans-mono",
 });
 
 export default function App({ Component, pageProps }: AppProps) {
     return (
         <>
-            <Meta sansFont={sansFont} />
+            <Meta />
             <Page fonts={[sansFont, monospaceFont]}>
                 <Header />
                 <Content>

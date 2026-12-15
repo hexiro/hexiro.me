@@ -3,16 +3,16 @@ import type { ComponentProps, PropsWithChildren } from "react";
 
 import { currentAge, SOCIALS_MAP } from "@/commons/config";
 
-import { H1, H2, H3 } from "@/components/ui/Headings";
+import { H1, H2, H3 } from "@/components/ui/headings";
 
-import { ContactCard } from "@/components/cards/ContactCard";
-import { ImageCard } from "@/components/cards/ImageCard";
+import { ContactCard } from "@/components/cards/contact-card";
+import { ImageCard } from "@/components/cards/image-card";
 
-import bedSelfieSrc from "@/images/bed_selfie.jpg";
-import codeSelfieSrc from "@/images/code_selfie.jpg";
-import { Seo } from "@/layout/Seo";
+import codeSelfieSrc from "@/images/code_selfie.webp";
+import outdoorSelfieSrc from "@/images/outdoor_selfie.webp";
+import { Seo } from "@/layout/seo";
 
-import { twMerge } from "tailwind-merge";
+import { cn } from "cn";
 
 const NAME = "About";
 const DESCRIPTION = "My life beyond the IDE.";
@@ -23,7 +23,7 @@ const MAIN_HOBBIES =
     "For fun, I like to hang out with my friends, watch movies and TV shows, listen to music, and play video games. My favorite movie genres are psychological thrillers, drama, and crime, but I'm a big fan of all kinds of films, new and old. I also like listening to music, primarily trap and cloud rap.";
 
 const VIDEO_GAMES =
-    "My favorite video game genres are first-person shooters, and single-player games. My favorite first-person shooter is Counter-Strike 2, which I play when I'm feeling competitive. My premier rank is ~13,000 as of writing this, and I'm FACEIT level 6. When I'm relaxing or on the go, I like to play Minecraft, Satisfactory, Bloons TD6, Stardew Valley, and other single-player games. I've been also playing some story-style games recently and I've enjoyed playing GTA 5, GTA 4, GTA San Andreas, Saints Row 2, Portal, and Portal 2.";
+    "My favorite video game genres are first-person shooters, and single-player games. My favorite first-person shooter is Counter-Strike 2, which I play when I'm feeling competitive. When I'm relaxing or on the go, I like to play Minecraft, Satisfactory, Bloons TD6, Stardew Valley, and other single-player games. I've been also playing some story-style games recently and I've enjoyed playing GTA 5, GTA 4, GTA San Andreas, Saints Row 2, Portal, and Portal 2.";
 
 export default function AboutPage() {
     return (
@@ -37,12 +37,12 @@ export default function AboutPage() {
                 <AboutSection isSingle heading="whoami" text={INTRO}>
                     <ImageCard className="relative gap-6 xl:grid-flow-row">
                         <AboutImage
-                            src={bedSelfieSrc}
-                            alt="me (Nathan Lodge) laying in bed smirking"
+                            src={outdoorSelfieSrc}
+                            alt="me (Nathan Lodge) smiling outside"
                             className="hidden sm:block xl:order-1"
                         />
                         <AboutImage
-                            priority
+                            preload
                             src={codeSelfieSrc}
                             alt="a reflection of me (Nathan Lodge) holding up a peace sign in front of a laptop with Visual Studio Code open"
                         />
@@ -79,14 +79,14 @@ function AboutSection({
     const Component = isSingle ? "div" : "ul";
     return (
         <div
-            className={twMerge(
-                "flex flex-col items-center gap-x-[min(5%,96px)] gap-y-6 xl:flex-row xl:gap-x-[min(10%,192px)] xl:even:flex-row-reverse",
+            className={cn(
+                "flex flex-col items-center gap-x-[min(5%,6rem)] gap-y-6 xl:flex-row xl:gap-x-[min(10%,12rem)] xl:even:flex-row-reverse",
                 className
             )}
         >
             <div className="space-y-2 xl:basis-2/3">
                 <H3 className="text-subtitle">{heading}</H3>
-                <p className="w-full text-pretty break-normal text-[18px] font-bold leading-relaxed 2xl:text-base">
+                <p className="w-full text-[1.125rem] leading-relaxed font-bold text-pretty break-normal 2xl:text-base">
                     {text}
                 </p>
             </div>
@@ -98,11 +98,10 @@ function AboutSection({
 function AboutImage({ src, alt, className, ...props }: ComponentProps<typeof Image>) {
     return (
         <Image
-            priority
             src={src}
             alt={alt}
-            className={twMerge(
-                "shrink-1 w-full grow basis-0 rounded-md border-2 border-solid border-white/10 drop-shadow-md",
+            className={cn(
+                "w-full shrink grow basis-0 rounded-md border-2 border-solid border-white/10 drop-shadow-md",
                 className
             )}
             {...props}

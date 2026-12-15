@@ -1,0 +1,56 @@
+{
+    "$schema": "./node_modules/oxfmt/configuration_schema.json",
+    "semi": true,
+    "trailingComma": "es5",
+    "singleQuote": false,
+    "printWidth": 100,
+    "tabWidth": 4,
+    "useTabs": false,
+    "quoteProps": "as-needed",
+    "arrowParens": "always",
+    "sortPackageJson": false,
+    "sortTailwindcss": {
+        "functions": ["cn"],
+        "attributes": ["childrenClassName"],
+        "stylesheet": "./src/styles/globals.css"
+    },
+    "ignorePatterns": [],
+    "sortImports": {
+        "customGroups": [
+            {
+                "groupName": "react-next",
+                "elementNamePattern": ["react", "react/**", "next", "next/**"]
+            },
+            {
+                "groupName": "commons",
+                "elementNamePattern": ["@/commons", "@/commons/**"]
+            },
+            {
+                "groupName": "components-ui-layout",
+                "elementNamePattern": ["@/components/ui/**", "@/components/layout/**"]
+            },
+            {
+                "groupName": "components",
+                "elementNamePattern": ["@/components/**"]
+            },
+            {
+                "groupName": "data",
+                "elementNamePattern": ["@/data/**"]
+            },
+            {
+                "groupName": "alias",
+                "elementNamePattern": ["@/**"]
+            }
+        ],
+        "groups": [
+            "react-next",
+            "commons",
+            "components-ui-layout",
+            "components",
+            "data",
+            "alias",
+            "unknown"
+        ],
+        "newlinesBetween": true
+    }
+}
